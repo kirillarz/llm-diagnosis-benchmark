@@ -182,6 +182,20 @@ class ExperimentTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("новый --output-dir", r.stderr)
 
+    def test_gitkeep_does_not_block_output_dir(self):
+        self.out.mkdir()
+        (self.out / ".gitkeep").write_text("", encoding="utf-8")
+        self.assertEqual(self.run_exp(paid=False).returncode, 0)            # режим плана
+        r = self.run_exp("--limit", "3")                                    # реальный запуск
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(read_csv(self.path())), ["test-01", "test-02", "test-03"])
+        (self.out.parent / "other").mkdir()
+        (self.out.parent / "other" / "x.csv").write_text("", encoding="utf-8")
+        self.out = self.out.parent / "other"                                # чужой файл по-прежнему блокирует
+        r = self.run_exp(paid=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("x.csv", r.stderr)
+
     def test_limit_selects_first_n(self):
         self.assertEqual(self.run_exp("--limit", "3").returncode, 0)
         self.assertEqual(sorted(read_csv(self.path())), ["test-01", "test-02", "test-03"])

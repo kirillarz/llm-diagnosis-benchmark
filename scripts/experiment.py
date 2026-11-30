@@ -42,6 +42,7 @@ DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 MAX_ATTEMPTS = 3            # суммарно, по спецификации
 MAX_RETRY_AFTER_S = 120.0   # верхняя граница ожидания по Retry-After
 LOCK_NAME = ".experiment.lock"
+IGNORED_NAMES = {LOCK_NAME, ".gitkeep"}   # служебные файлы не делают каталог «занятым»
 RUN_JSON = "run.json"
 
 # Что должно совпадать при возобновлении; иначе нужен новый каталог.
@@ -478,7 +479,7 @@ def load_state(out_dir: Path, config: dict, files: dict[str, str], id_set: set[s
         raise UserError(f"{out_dir}: это не каталог")
     if not run_json.exists():
         if out_dir.is_dir():
-            extra = sorted(p.name for p in out_dir.iterdir() if p.name != LOCK_NAME)
+            extra = sorted(p.name for p in out_dir.iterdir() if p.name not in IGNORED_NAMES)
             if extra:
                 raise UserError(f"{out_dir}: каталог не пуст, но run.json нет ({', '.join(extra[:5])}); "
                                 "чтобы не смешать запуски, укажите новый --output-dir")

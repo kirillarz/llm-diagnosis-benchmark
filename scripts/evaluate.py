@@ -28,7 +28,7 @@ from urllib.request import Request, urlopen
 
 RAW_FIELDS = (
     "id", "model", "top1", "top2", "top3", "raw_response", "latency_ms",
-    "cost_usd", "status",
+    "cost_rub", "status",
 )
 TOP_FIELDS = ("top1", "top2", "top3")
 STATUSES = ("ok", "abstained", "parse_error", "api_error")
@@ -37,18 +37,18 @@ METRICS_FIELDS = (
     "model", "scoring_mode", "n_expected", "n_ok", "n_abstained",
     "n_parse_error", "n_api_error", "n_missing", "n_common", "top1_accuracy",
     "top3_accuracy", "mrr_at_3", "abstention_rate", "n_latency",
-    "latency_median_ms", "n_cost", "cost_total_usd",
+    "latency_median_ms", "n_cost", "cost_total_rub",
 )
 VERDICT_FIELDS = ("verdict1", "verdict2", "verdict3")
 JUDGE_FIELDS = (
     "id", "model", "judge_model", *VERDICT_FIELDS, "raw_response", "latency_ms",
-    "cost_usd", "status",
+    "cost_rub", "status",
 )
 PENDING_FIELDS = ("reference", "hypothesis", "id", "model", "rank", "reason")
 VERDICTS = ("equivalent", "different", "uncertain")
 JUDGE_GENERATION = {"temperature": 0, "stream": False}
 MATCHING_RULES_VERSION = 1
-DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_POLZA_BASE_URL = "https://polza.ai/api/v1"
 REQUEST_TIMEOUT_SECONDS = 60
 MAX_ATTEMPTS = 3
 MAX_RETRY_DELAY_SECONDS = 120
@@ -128,11 +128,11 @@ def csv_rows(path, required_fields, *, exact_header=False):
 
 def read_measurements(row, location):
     latency = row["latency_ms"]
-    cost = row["cost_usd"]
+    cost = row["cost_rub"]
     if latency and not re.fullmatch(r"[0-9]+", latency):
         raise ValueError(f"{location}: latency_ms must be a non-negative integer")
     if cost and not re.fullmatch(r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", cost):
-        raise ValueError(f"{location}: cost_usd must be a non-negative decimal")
+        raise ValueError(f"{location}: cost_rub must be a non-negative decimal")
     try:
         return int(latency) if latency else None, Decimal(cost) if cost else None
     except (ValueError, DecimalException) as error:
@@ -175,7 +175,7 @@ def read_raw(path, references):
             "status": status,
             "hypotheses": hypotheses,
             "latency_ms": latency,
-            "cost_usd": cost,
+            "cost_rub": cost,
         }
     if model is None:
         raise ValueError(f"{path}: expected at least one diagnostic row")
@@ -280,6 +280,7 @@ def file_sha256(path):
 
 def judge_run_settings(dataset, model_paths, limit, judge_model):
     return {
+        "base_url": read_polza_base_url(),
         "dataset_sha256": file_sha256(dataset),
         "raw_sha256": {model: file_sha256(path) for model, path in model_paths.items()},
         "limit": limit,
@@ -332,7 +333,6 @@ def read_journal(journal_path, run_path, settings, jobs):
         raise ValueError(f"{run_path}: invalid judge run metadata: {error}") from error
     if not isinstance(saved, dict) or not isinstance(saved.get("date"), str) or not saved["date"]:
         raise ValueError(f"{run_path}: expected judge run metadata with a date")
-    saved.setdefault("openrouter_base_url", DEFAULT_OPENROUTER_BASE_URL)
     if any(field not in saved or saved[field] != value for field, value in settings.items()):
         raise ValueError(f"{run_path}: incompatible judge run; choose a new output directory")
     if not journal_path.exists():
@@ -372,26 +372,26 @@ def pending_reviews(jobs, journal, decisions):
 
 
 def read_api_key():
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    key = os.environ.get("POLZA_API_KEY", "").strip()
     dotenv = Path(__file__).resolve().parent.parent / ".env"
     if not key and dotenv.is_file():
         with dotenv.open(encoding="utf-8-sig") as source:
             for line in source:
                 name, separator, value = line.strip().removeprefix("export ").partition("=")
-                if separator and name.strip() == "OPENROUTER_API_KEY":
+                if separator and name.strip() == "POLZA_API_KEY":
                     key = value.split(" #", 1)[0].strip()
                     if len(key) >= 2 and key[0] == key[-1] and key[0] in ("'", '"'):
                         key = key[1:-1]
                     break
     if not key or any(not 33 <= ord(character) <= 126 for character in key):
-        raise ValueError("OPENROUTER_API_KEY is missing or invalid")
+        raise ValueError("POLZA_API_KEY is missing or invalid")
     return key
 
 
-def read_openrouter_base_url():
-    base_url = os.environ.get("OPENROUTER_BASE_URL", "").strip().rstrip("/")
+def read_polza_base_url():
+    base_url = os.environ.get("POLZA_BASE_URL", "").strip().rstrip("/")
     if not base_url:
-        return DEFAULT_OPENROUTER_BASE_URL
+        return DEFAULT_POLZA_BASE_URL
     try:
         parts = urlsplit(base_url)
         if (
@@ -403,10 +403,10 @@ def read_openrouter_base_url():
             return base_url
     except ValueError:
         pass
-    raise ValueError("OPENROUTER_BASE_URL must be an absolute HTTP(S) base URL without credentials, a query, or a fragment")
+    raise ValueError("POLZA_BASE_URL must be an absolute HTTP(S) base URL without credentials, a query, or a fragment")
 
 
-def post_judge(payload, api_key, *, base_url=DEFAULT_OPENROUTER_BASE_URL):
+def post_judge(payload, api_key, *, base_url=DEFAULT_POLZA_BASE_URL):
     request = Request(
         f"{base_url}/chat/completions", data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"}, method="POST",
@@ -457,8 +457,8 @@ def response_details(body):
         return "", None, False, None
 
     usage = response.get("usage")
-    cost = usage.get("cost") if isinstance(usage, dict) else None
-    if type(cost) not in (int, Decimal) or cost < 0:
+    cost = usage.get("cost_rub") if isinstance(usage, dict) else None
+    if type(cost) not in (int, Decimal) or not Decimal(cost).is_finite() or cost < 0:
         cost = None
 
     choices = response.get("choices")
@@ -554,9 +554,9 @@ def request_missing_verdicts(journal_path, run_path, settings, jobs, journal, co
     if not missing:
         return
     api_key = read_api_key()
-    base_url = settings["openrouter_base_url"]
+    base_url = settings["base_url"]
     transport = post_judge
-    if base_url != DEFAULT_OPENROUTER_BASE_URL:
+    if base_url != DEFAULT_POLZA_BASE_URL:
         transport = partial(post_judge, base_url=base_url)
     if not run_path.exists():
         with atomic_text_file(run_path) as destination:
@@ -578,8 +578,6 @@ def request_missing_verdicts(journal_path, run_path, settings, jobs, journal, co
 
 def review_judgments(args, model_paths, jobs, decisions, journal_path, run_path, pending_path):
     settings = judge_run_settings(args.dataset, model_paths, args.limit, args.judge_model)
-    if args.allow_paid:
-        settings["openrouter_base_url"] = read_openrouter_base_url()
     journal = read_journal(journal_path, run_path, settings, jobs)
     if args.allow_paid:
         request_missing_verdicts(journal_path, run_path, settings, jobs, journal, args.concurrency)
@@ -610,7 +608,7 @@ def model_metrics(diagnostics, common, ranks, n_expected, scoring_mode):
         counts = Counter(row["status"] for row in rows.values())
         match_ranks = [ranks[case_id, model] for case_id in common if ranks.get((case_id, model))]
         latencies = [row["latency_ms"] for row in rows.values() if row["latency_ms"] is not None]
-        costs = [row["cost_usd"] for row in rows.values() if row["cost_usd"] is not None]
+        costs = [row["cost_rub"] for row in rows.values() if row["cost_rub"] is not None]
         n_common = len(common)
         yield (
             model, scoring_mode, n_expected, *(counts[status] for status in STATUSES),
@@ -680,9 +678,9 @@ def main(argv=None):
     parser.add_argument("--limit", type=positive_int, help="use the first N cases, as in the diagnostic run")
     parser.add_argument("--metrics", type=Path, default=Path("results/metrics.csv"))
     parser.add_argument("--review", type=Path, help="CSV of approved match and no_match decisions")
-    parser.add_argument("--judge-model", help="use a separate OpenRouter model and its local judge journal")
+    parser.add_argument("--judge-model", help="use a separate Polza.ai model and its local judge journal")
     parser.add_argument("--concurrency", type=positive_int, default=20, help="maximum concurrent judge requests")
-    parser.add_argument("--allow-paid", action="store_true", help="allow OpenRouter calls for missing judge rows")
+    parser.add_argument("--allow-paid", action="store_true", help="allow Polza.ai calls for missing judge rows")
     args = parser.parse_args(argv)
     csv.field_size_limit(2**31 - 1)
 

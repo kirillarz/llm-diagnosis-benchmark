@@ -1,6 +1,7 @@
 """Локальная приёмка этапа 1 (experiment.py) на HTTP-заглушке. Запуск: python -m unittest tests.test_experiment
 Тестовые данные создаются во временном каталоге и не смешиваются с результатами исследования."""
 import csv
+import asyncio
 import json
 import os
 import subprocess
@@ -8,8 +9,11 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from scripts import evaluate
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "experiment.py"
@@ -18,7 +22,7 @@ MODEL = "test/diagnostic-a"
 QUOTE_RAW = '  {"abstained":false,"diagnoses":["A, B","He said \\"x\\""]}\n'
 
 OK3 = '{"abstained":false,"diagnoses":["Flu","Cold","Covid"]}'
-CASES = ["ok", "abstain", "markdown", "extra", "empty", "once429", "always503", "bad400", "quote", "nocost"]
+CASES = ["ok", "abstain", "markdown", "extra", "empty", "once429", "once429known", "always503", "bad400", "quote", "nocost"]
 
 
 class Stub(BaseHTTPRequestHandler):
@@ -42,6 +46,9 @@ class Stub(BaseHTTPRequestHandler):
             return self.reply(400, {"error": {"message": "bad"}})
         if user == "once429" and n == 1:
             return self.reply(429, {"error": {"message": "slow"}}, {"Retry-After": "0"})
+        if user == "once429known" and n == 1:
+            return self.reply(429, {"error": {"message": "slow"}, "usage": {"cost_rub": 0.2}},
+                              {"Retry-After": "0"})
         content, cost = {
             "ok": (OK3, 0.0001234),
             "abstain": ('{"abstained":true,"diagnoses":[]}', 0),
@@ -49,10 +56,11 @@ class Stub(BaseHTTPRequestHandler):
             "extra": ("Sure! " + OK3, 0.1),
             "empty": ("", 0.1),
             "once429": (OK3, 0.1),
+            "once429known": (OK3, 0.1),
             "quote": (QUOTE_RAW, 0.1),
             "nocost": (OK3, None),
         }[user]
-        usage = {"prompt_tokens": 5} if cost is None else {"prompt_tokens": 5, "cost": cost}
+        usage = {"prompt_tokens": 5} if cost is None else {"prompt_tokens": 5, "cost_rub": cost}
         self.reply(200, {"provider": "StubProvider", "choices": [{"message": {"content": content}}],
                          "usage": usage})
 
@@ -77,8 +85,8 @@ class ExperimentTest(unittest.TestCase):
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Stub)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
-        cls.env = dict(os.environ, OPENROUTER_API_KEY="test-key",
-                       OPENROUTER_BASE_URL=f"http://127.0.0.1:{cls.server.server_port}/api/v1")
+        cls.env = dict(os.environ, POLZA_API_KEY="test-key",
+                       POLZA_BASE_URL=f"http://127.0.0.1:{cls.server.server_port}/api/v1")
 
     @classmethod
     def tearDownClass(cls):
@@ -118,8 +126,8 @@ class ExperimentTest(unittest.TestCase):
         by = {CASES[i]: rows[f"test-{i + 1:02d}"] for i in range(len(CASES))}
 
         self.assertEqual((by["ok"]["status"], by["ok"]["top1"], by["ok"]["top3"]), ("ok", "Flu", "Covid"))
-        self.assertEqual(by["ok"]["cost_usd"], "0.0001234")
-        self.assertEqual((by["abstain"]["status"], by["abstain"]["top1"], by["abstain"]["cost_usd"]), ("abstained", "", "0"))
+        self.assertEqual(by["ok"]["cost_rub"], "0.0001234")
+        self.assertEqual((by["abstain"]["status"], by["abstain"]["top1"], by["abstain"]["cost_rub"]), ("abstained", "", "0"))
         for case in ("markdown", "extra", "empty"):
             self.assertEqual(by[case]["status"], "parse_error", case)
             self.assertEqual((by[case]["top1"], by[case]["top2"], by[case]["top3"]), ("", "", ""))
@@ -128,13 +136,15 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual(by["quote"]["raw_response"], QUOTE_RAW)       # запятая, кавычки, пробелы, перенос
         self.assertEqual(by["quote"]["top1"], "A, B")
         self.assertEqual(by["quote"]["top2"], 'He said "x"')
-        self.assertEqual(by["nocost"]["cost_usd"], "")                 # неизвестная стоимость
+        self.assertEqual(by["nocost"]["cost_rub"], "")                 # неизвестная стоимость
         self.assertEqual(by["always503"]["status"], "api_error")
         self.assertEqual(by["bad400"]["status"], "api_error")
         self.assertEqual(by["once429"]["status"], "ok")
-        self.assertEqual(by["once429"]["cost_usd"], "")                # стоимость 429-попытки неизвестна
+        self.assertEqual(by["once429"]["cost_rub"], "")                # стоимость 429-попытки неизвестна
+        self.assertEqual(by["once429known"]["cost_rub"], "0.3")       # стоимость каждой попытки известна
 
         self.assertEqual(Stub.calls["once429"], 2)
+        self.assertEqual(Stub.calls["once429known"], 2)
         self.assertEqual(Stub.calls["always503"], 3)                   # три попытки суммарно
         self.assertEqual(Stub.calls["bad400"], 1)                      # остальные HTTP-ошибки сразу
         for row in rows.values():
@@ -145,12 +155,14 @@ class ExperimentTest(unittest.TestCase):
             self.assertNotIn("test-0", text)
             self.assertNotIn("Target condition", text)
             self.assertEqual([m["role"] for m in body["messages"]], ["system", "user"])
-            self.assertEqual(body["messages"][0]["content"], PROMPT.read_text(encoding="utf-8"))
+            self.assertEqual(body["messages"][0]["content"], PROMPT.read_bytes().decode("utf-8"))
+            self.assertNotIn("usage", body)
 
         meta = json.loads((self.out / "run.json").read_text(encoding="utf-8"))
         self.assertEqual(meta["providers"][MODEL]["test-01"], "StubProvider")
         self.assertEqual(len(meta["dataset_sha256"]), 64)
         self.assertEqual(meta["model_files"], {MODEL: "test_diagnostic-a.csv"})
+        self.assertEqual(meta["base_url"], self.env["POLZA_BASE_URL"])
 
         # повторный запуск: новых вызовов нет
         before = dict(Stub.calls)
@@ -181,6 +193,14 @@ class ExperimentTest(unittest.TestCase):
         r = self.run_exp(prompt=other)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("новый --output-dir", r.stderr)
+
+        # Другой сервис или адрес заглушки также требует нового каталога.
+        changed_env = dict(self.env, POLZA_BASE_URL="https://polza.ai/api/v1")
+        cmd = [sys.executable, str(SCRIPT), "--dataset", str(self.dataset), "--prompt", str(PROMPT),
+               "--output-dir", str(self.out), "--model", MODEL]
+        r = subprocess.run(cmd, env=changed_env, capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("base_url", r.stderr)
 
     def test_gitkeep_does_not_block_output_dir(self):
         self.out.mkdir()
@@ -222,6 +242,90 @@ class ExperimentTest(unittest.TestCase):
         lines = [l for l in r.stdout.splitlines() if "->" in l]
         self.assertEqual(len(lines), 2)
         self.assertNotEqual(lines[0].split("->")[1], lines[1].split("->")[1])
+
+    def test_five_diagnostic_identifiers_are_preserved(self):
+        models = ["anthropic/claude-haiku-5.5", "google/gemini-3.5-flash-lite",
+                  "deepseek/deepseek-v4-flash", "qwen/qwen3.8-flash", "GigaChat/GigaChat-3-Pro"]
+        cmd = [sys.executable, str(SCRIPT), "--dataset", str(self.dataset), "--prompt", str(PROMPT),
+               "--output-dir", str(self.out), "--limit", "1"]
+        for model in models:
+            cmd.extend(("--model", model))
+        result = subprocess.run(cmd, env=self.env, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for model in models:
+            self.assertIn(model + " ->", result.stdout)
+        self.assertEqual(Stub.calls, {})
+
+
+class EvaluationTest(unittest.TestCase):
+    def test_ruble_metrics_and_statuses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "synthetic.jsonl"
+            cases = ["first", "second", "third", "miss", "abstain", "error"]
+            dataset.write_text("".join(json.dumps({"id": name, "input_text": "Synthetic test input",
+                                                    "output_text": "Target"}) + "\n" for name in cases), encoding="utf-8")
+            raw = root / "synthetic.csv"
+            with raw.open("w", encoding="utf-8", newline="") as output:
+                writer = csv.writer(output)
+                writer.writerow(evaluate.RAW_FIELDS)
+                for name, tops, status, cost in [
+                    ("first", ["Target"], "ok", "1.25"),
+                    ("second", ["Other", "Target"], "ok", "0"),
+                    ("third", ["Other", "Another", "Target"], "ok", ""),
+                    ("miss", ["Other"], "ok", "2.5"),
+                    ("abstain", [], "abstained", ""),
+                    ("error", [], "api_error", ""),
+                ]:
+                    writer.writerow([name, "test/model", *(tops + [""] * 3)[:3], "response", "10", cost, status])
+            metrics = root / "metrics.csv"
+            result = subprocess.run([sys.executable, str(ROOT / "scripts" / "evaluate.py"),
+                                     "--dataset", str(dataset), "--raw", str(raw), "--metrics", str(metrics)],
+                                    capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with metrics.open(encoding="utf-8", newline="") as source:
+                row = next(csv.DictReader(source))
+            self.assertEqual((row["n_common"], row["n_api_error"], row["n_cost"], row["cost_total_rub"]),
+                             ("5", "1", "3", "3.75"))
+            self.assertAlmostEqual(float(row["top1_accuracy"]), 1 / 5)
+            self.assertAlmostEqual(float(row["top3_accuracy"]), 3 / 5)
+            self.assertAlmostEqual(float(row["mrr_at_3"]), (1 + 1 / 2 + 1 / 3) / 5)
+
+    def test_judge_cost_and_base_url_resume(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        calls = []
+        def transport(payload, api_key):
+            calls.append(payload)
+            self.assertEqual(api_key, "test-key")
+            self.assertEqual(payload["model"], "openai/gpt-6.2-sol")
+            self.assertNotIn("usage", payload)
+            return 200, None, json.dumps({"choices": [{"message": {"content":
+                '{"verdicts":["different","equivalent",null]}'}}], "usage": {"cost_rub": 0.75}}).encode()
+
+        job = {"reference": "Target", "hypotheses": ["Other", "Alias", None]}
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            row, result = asyncio.run(evaluate.judge_case("test-01", "test/model", job,
+                "openai/gpt-6.2-sol", "test-key", transport, executor))
+        self.assertEqual(row[-2:], ("0.75", "ok"))
+        self.assertEqual(result[1], ["different", "equivalent", None])
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(evaluate.response_details(b'{"usage":{"cost_rub":-1}}')[1])
+        self.assertIsNone(evaluate.response_details(b'{"usage":{}}')[1])
+        attempts = iter([
+            (429, "0", b'{"usage":{"cost_rub":0.2},"error":{"code":429}}'),
+            (200, None, b'{"choices":[{"message":{"content":"{\\"verdicts\\":[\\"different\\",\\"equivalent\\",null]}"}}],"usage":{"cost_rub":0.75}}'),
+        ])
+        with ThreadPoolExecutor(max_workers=1) as executor, patch.object(evaluate, "retry_delay", return_value=0):
+            retried, _ = asyncio.run(evaluate.judge_case("test-01", "test/model", job,
+                "openai/gpt-6.2-sol", "test-key", lambda payload, key: next(attempts), executor))
+        self.assertEqual(retried[-2:], ("0.95", "ok"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run = root / "judge_run.json"
+            run.write_text(json.dumps({"date": "synthetic", "base_url": "https://old.example/api/v1"}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "incompatible judge run"):
+                evaluate.read_journal(root / "judge.csv", run, {"base_url": "https://polza.ai/api/v1"}, {})
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@
 4. Сопоставить гипотезы с эталонными метками и рассчитать метрики.
 5. Построить графики и проанализировать ошибки.
 
-Планируемые семейства моделей: GPT, Claude, Gemini, DeepSeek и Qwen. Окончательный список и точные идентификаторы OpenRouter фиксируются до запуска. Все модели получают одинаковые входные данные. Основной сценарий — один ответ на жалобу; повторы возможны только по согласованию команды.
+Для диагностических гипотез выбраны точные идентификаторы Polza.ai: `anthropic/claude-haiku-5.5`, `google/gemini-3.5-flash-lite`, `deepseek/deepseek-v4-flash`, `qwen/qwen3.8-flash`, `GigaChat/GigaChat-3-Pro`. Для предложения спорных соответствий выбран судья `openai/gpt-6.2-sol`; его неоднозначные решения требуют ручной проверки. Все диагностические модели получают одинаковые входные данные. Основной сценарий — один ответ на жалобу; повторы возможны только при временных ошибках API.
 
 ## Метрики
 
@@ -82,7 +82,7 @@ llm-diagnosis-benchmark/
 
 ## Запуск
 
-Требуется Python 3.10+ и API-ключ [OpenRouter](https://openrouter.ai/). Команды выполняются из корня репозитория после реализации скриптов и проверки `data/dataset.jsonl`.
+Требуется Python 3.10+ и API-ключ [Polza.ai](https://polza.ai/). Команды выполняются из корня репозитория после проверки `data/dataset.jsonl`.
 
 1. Установить зависимости:
 
@@ -90,31 +90,37 @@ llm-diagnosis-benchmark/
    pip install -r requirements.txt
    ```
 
-2. Создать локальный `.env` на основе `.env.example` и указать ключ:
+2. Создать локальный `.env` и указать ключ:
 
    ```dotenv
-   OPENROUTER_API_KEY=your_api_key
+   POLZA_API_KEY=your_api_key
    ```
 
-3. Запустить согласованный эксперимент, оценивание и визуализацию:
+3. Проверить план пилота на первых 10 одинаковых случаях для пяти моделей. Команда не обращается к сети:
 
    ```bash
-   python scripts/experiment.py
-   python scripts/evaluate.py
-   python scripts/visualize.py
+   python scripts/experiment.py --output-dir results/raw/polza-pilot --limit 10 --model anthropic/claude-haiku-5.5 --model google/gemini-3.5-flash-lite --model deepseek/deepseek-v4-flash --model qwen/qwen3.8-flash --model GigaChat/GigaChat-3-Pro
    ```
 
-Перед полным запуском обязателен пилот на 10–20 жалобах. Не запускать платные запросы без согласования бюджета. Ключи не должны попадать в Git.
+После согласования бюджета добавь `--allow-paid` к этой команде. По завершении оцени пять CSV:
+
+   ```bash
+   python scripts/evaluate.py --raw results/raw/polza-pilot/anthropic_claude-haiku-5.5.csv --raw results/raw/polza-pilot/google_gemini-3.5-flash-lite.csv --raw results/raw/polza-pilot/deepseek_deepseek-v4-flash.csv --raw results/raw/polza-pilot/qwen_qwen3.8-flash.csv --raw results/raw/polza-pilot/GigaChat_GigaChat-3-Pro.csv --limit 10 --judge-model openai/gpt-6.2-sol --metrics results/polza-pilot/metrics.csv
+   ```
+
+Без `--allow-paid` оценивание использует только локальный журнал судьи и показывает недостающие ручные решения. Платный запуск судьи также требует согласования бюджета и `--allow-paid`. После заполнения таблицы решений передай `--review FILE`. `scripts/visualize.py` пока не реализован; графики строятся после его реализации по фактическим метрикам.
+
+Пилот на 10–20 жалобах должен подтвердить доступ моделей по ключу, поддержку параметров, структуру ответов и фактическую стоимость. Полный эксперимент выполняется только после проверки пилота и отдельного разрешения на расходы. Для новых настроек или промпта нужен новый каталог. Старые результаты с долларовой колонкой не конвертируются и не смешиваются с рублёвыми. Ключи не должны попадать в Git.
 
 ## Формат результатов
 
 Каждая модель сохраняет ответы в отдельный CSV-файл в `results/raw/`:
 
 ```csv
-id,model,top1,top2,top3,raw_response,latency_ms,cost_usd,status
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
 ```
 
-`model` — точный идентификатор модели, а не только название семейства. Пустая стоимость означает, что данные о стоимости отсутствуют, а не бесплатный запрос. Итоговые метрики хранятся в `results/metrics.csv`, графики — в `results/figures/`.
+`model` — точный идентификатор модели, а не только название семейства. `cost_rub` берётся из `usage.cost_rub`; пустая ячейка означает, что данные о стоимости отсутствуют, а не бесплатный запрос. При повторах сумма указывается только если стоимость известна для каждой попытки. Журнал судьи использует `cost_rub`, метрики — `cost_total_rub`. Файлы завершённых прежних запусков остаются без изменений.
 
 Вместе с результатами необходимо зафиксировать дату запуска, версии моделей, параметры генерации, состав выборки, версию промпта и правила оценивания. Достаточно записать эти сведения в README либо отдельном текстовом файле запуска внутри `results/`.
 
@@ -134,6 +140,7 @@ id,model,top1,top2,top3,raw_response,latency_ms,cost_usd,status
 
 - [Gretel Symptom to Diagnosis — карточка датасета](https://huggingface.co/datasets/gretelai/symptom_to_diagnosis)
 - [Symptom2Disease — исходный набор](https://www.kaggle.com/datasets/niyarrbarman/symptom2disease)
-- [OpenRouter — документация API](https://openrouter.ai/docs)
+- [Polza.ai — каталог моделей](https://polza.ai/models)
+- [Polza.ai — переход с OpenRouter и поле стоимости](https://polza.ai/alternatives/openrouter)
 
 Лицензия на карточке Gretel — Apache 2.0. Перед публичным распространением данных и производных материалов необходимо проверить условия исходного набора и сохранить требуемую атрибуцию.

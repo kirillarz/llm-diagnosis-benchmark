@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Этап 1 бенчмарка: получение диагностических гипотез через OpenRouter.
+"""Этап 1 бенчмарка: получение диагностических гипотез через Polza.ai.
 
 Только стандартная библиотека, Python 3.10+.
 
@@ -8,8 +8,8 @@
         --output-dir PILOT_RAW_DIR --model MODEL_A --model MODEL_B --limit 10
 
 Без --allow-paid скрипт только проверяет вход и печатает план, сеть не используется.
-Ключ берётся из OPENROUTER_API_KEY (окружение или локальный .env).
-Необязательная OPENROUTER_BASE_URL нужна для локальной заглушки в приёмочных тестах.
+Ключ берётся из POLZA_API_KEY (окружение или локальный .env).
+Необязательная POLZA_BASE_URL нужна для локальной заглушки в приёмочных тестах.
 """
 from __future__ import annotations
 
@@ -34,11 +34,11 @@ from decimal import Decimal
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-COLUMNS = ["id", "model", "top1", "top2", "top3", "raw_response", "latency_ms", "cost_usd", "status"]
+COLUMNS = ["id", "model", "top1", "top2", "top3", "raw_response", "latency_ms", "cost_rub", "status"]
 STATUSES = {"ok", "abstained", "parse_error", "api_error"}
 REQUIRED_FIELDS = ("id", "input_text", "output_text")
 
-DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_BASE_URL = "https://polza.ai/api/v1"
 MAX_ATTEMPTS = 3            # суммарно, по спецификации
 MAX_RETRY_AFTER_S = 120.0   # верхняя граница ожидания по Retry-After
 LOCK_NAME = ".experiment.lock"
@@ -46,7 +46,7 @@ IGNORED_NAMES = {LOCK_NAME, ".gitkeep"}   # служебные файлы не �
 RUN_JSON = "run.json"
 
 # Что должно совпадать при возобновлении; иначе нужен новый каталог.
-COMPAT_KEYS = ("dataset_sha256", "prompt_sha256", "prompt_text", "selected_ids",
+COMPAT_KEYS = ("base_url", "dataset_sha256", "prompt_sha256", "prompt_text", "selected_ids",
                "models", "model_files", "generation_params")
 
 csv.field_size_limit(2**31 - 1)
@@ -298,7 +298,7 @@ def _extract_cost(obj: dict) -> Decimal | None:
     usage = obj.get("usage")
     if not isinstance(usage, dict):
         return None
-    cost = usage.get("cost")
+    cost = usage.get("cost_rub")
     if isinstance(cost, bool) or not isinstance(cost, (int, Decimal)):
         return None
     cost = Decimal(cost)
@@ -328,7 +328,6 @@ def do_attempt(ctx: Context, model: str, input_text: str) -> Attempt:
         "temperature": ctx.temperature,
         "max_tokens": ctx.max_tokens,
         "stream": False,
-        "usage": {"include": True},                           # просим OpenRouter вернуть usage.cost
     }
     payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
     try:
@@ -337,11 +336,19 @@ def do_attempt(ctx: Context, model: str, input_text: str) -> Attempt:
         return Attempt("retry", error=f"сеть: {type(e).__name__}: {e}")
 
     lowered = {str(k).lower(): v for k, v in headers.items()}
+    error_cost = None
+    if not 200 <= status < 300:
+        try:
+            error_obj = json.loads(raw.decode("utf-8"), parse_float=Decimal)
+            if isinstance(error_obj, dict):
+                error_cost = _extract_cost(error_obj)
+        except (UnicodeDecodeError, ValueError):
+            pass
     if status == 429 or 500 <= status <= 599:
-        return Attempt("retry", retry_after=parse_retry_after(lowered.get("retry-after")),
+        return Attempt("retry", cost=error_cost, retry_after=parse_retry_after(lowered.get("retry-after")),
                        error=f"HTTP {status}: {_snippet(raw)}")
     if not 200 <= status < 300:
-        return Attempt("fatal", error=f"HTTP {status}: {_snippet(raw)}")
+        return Attempt("fatal", cost=error_cost, error=f"HTTP {status}: {_snippet(raw)}")
 
     try:
         obj = json.loads(raw.decode("utf-8"), parse_float=Decimal)
@@ -420,8 +427,8 @@ def _row_problem(row: list[str], model: str, id_set: set[str]) -> str | None:
         return f"для status {status} нужен непустой raw_response"
     if d["latency_ms"] and not re.fullmatch(r"[0-9]+", d["latency_ms"]):
         return f"latency_ms {d['latency_ms']!r} не целое неотрицательное число"
-    if d["cost_usd"] and not re.fullmatch(r"[0-9]+(\.[0-9]+)?", d["cost_usd"]):
-        return f"cost_usd {d['cost_usd']!r} не неотрицательное десятичное число"
+    if d["cost_rub"] and not re.fullmatch(r"[0-9]+(\.[0-9]+)?", d["cost_rub"]):
+        return f"cost_rub {d['cost_rub']!r} не неотрицательное десятичное число"
     return None
 
 
@@ -580,11 +587,11 @@ def now_iso() -> str:
 
 
 def parse_args(argv):
-    p = argparse.ArgumentParser(description="Получение диагностических гипотез через OpenRouter.")
+    p = argparse.ArgumentParser(description="Получение диагностических гипотез через Polza.ai.")
     p.add_argument("--dataset", default="data/dataset.jsonl")
     p.add_argument("--prompt", default="prompt.txt")
     p.add_argument("--output-dir", default="results/raw")
-    p.add_argument("--model", action="append", default=[], help="точный идентификатор OpenRouter; можно несколько раз")
+    p.add_argument("--model", action="append", default=[], help="точный идентификатор Polza.ai; можно несколько раз")
     p.add_argument("--limit", type=int, help="первые N записей набора")
     p.add_argument("--concurrency", type=int, default=20, help="общая параллельность всех запросов")
     p.add_argument("--allow-paid", action="store_true", help="разрешить реальные запросы (без него только план)")
@@ -622,7 +629,9 @@ def run(args) -> int:
     out_dir = Path(args.output_dir)
     ids = [r["id"] for r in records]
     id_set = set(ids)
+    base_url = (get_setting("POLZA_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
     config = {
+        "base_url": base_url,
         "dataset": str(args.dataset), "dataset_sha256": dataset_hash,
         "prompt": str(args.prompt), "prompt_sha256": prompt_hash, "prompt_text": prompt_text,
         "limit": args.limit, "selected_ids": ids,
@@ -647,10 +656,9 @@ def run(args) -> int:
         print("Сеть не использовалась. Для реальных запросов добавьте --allow-paid.")
         return 0
 
-    api_key = get_setting("OPENROUTER_API_KEY")
+    api_key = get_setting("POLZA_API_KEY")
     if not api_key:
-        raise UserError("не задан OPENROUTER_API_KEY (переменная окружения или .env)")
-    base_url = (get_setting("OPENROUTER_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+        raise UserError("не задан POLZA_API_KEY (переменная окружения или .env)")
     if out_dir.exists() and not out_dir.is_dir():
         raise UserError(f"{out_dir}: это не каталог")
     out_dir.mkdir(parents=True, exist_ok=True)

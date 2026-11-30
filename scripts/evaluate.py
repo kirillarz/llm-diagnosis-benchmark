@@ -17,10 +17,12 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal, DecimalException
 from email.utils import parsedate_to_datetime
+from functools import partial
 from http.client import HTTPException
 from pathlib import Path
 from statistics import median
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -46,9 +48,10 @@ PENDING_FIELDS = ("reference", "hypothesis", "id", "model", "rank", "reason")
 VERDICTS = ("equivalent", "different", "uncertain")
 JUDGE_GENERATION = {"temperature": 0, "stream": False}
 MATCHING_RULES_VERSION = 1
-OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 REQUEST_TIMEOUT_SECONDS = 60
 MAX_ATTEMPTS = 3
+MAX_RETRY_DELAY_SECONDS = 120
 NETWORK_ERRORS = (OSError, HTTPException)
 JUDGE_PROMPT = (
     "Compare each disease name in hypotheses with the disease name in reference. "
@@ -329,6 +332,7 @@ def read_journal(journal_path, run_path, settings, jobs):
         raise ValueError(f"{run_path}: invalid judge run metadata: {error}") from error
     if not isinstance(saved, dict) or not isinstance(saved.get("date"), str) or not saved["date"]:
         raise ValueError(f"{run_path}: expected judge run metadata with a date")
+    saved.setdefault("openrouter_base_url", DEFAULT_OPENROUTER_BASE_URL)
     if any(field not in saved or saved[field] != value for field, value in settings.items()):
         raise ValueError(f"{run_path}: incompatible judge run; choose a new output directory")
     if not journal_path.exists():
@@ -369,7 +373,7 @@ def pending_reviews(jobs, journal, decisions):
 
 def read_api_key():
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    dotenv = Path(".env")
+    dotenv = Path(__file__).resolve().parent.parent / ".env"
     if not key and dotenv.is_file():
         with dotenv.open(encoding="utf-8-sig") as source:
             for line in source:
@@ -384,9 +388,27 @@ def read_api_key():
     return key
 
 
-def post_judge(payload, api_key):
+def read_openrouter_base_url():
+    base_url = os.environ.get("OPENROUTER_BASE_URL", "").strip().rstrip("/")
+    if not base_url:
+        return DEFAULT_OPENROUTER_BASE_URL
+    try:
+        parts = urlsplit(base_url)
+        if (
+            parts.scheme in ("http", "https") and parts.hostname
+            and (parts.port is None or parts.port > 0)
+            and parts.username is None and "?" not in base_url and "#" not in base_url
+            and not any(character.isspace() for character in base_url)
+        ):
+            return base_url
+    except ValueError:
+        pass
+    raise ValueError("OPENROUTER_BASE_URL must be an absolute HTTP(S) base URL without credentials, a query, or a fragment")
+
+
+def post_judge(payload, api_key, *, base_url=DEFAULT_OPENROUTER_BASE_URL):
     request = Request(
-        OPENROUTER_URL, data=json.dumps(payload).encode("utf-8"),
+        f"{base_url}/chat/completions", data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"}, method="POST",
     )
     request.add_unredirected_header("Authorization", f"Bearer {api_key}")
@@ -407,20 +429,21 @@ def retryable_status(code):
 
 
 def retry_delay(attempt, retry_after):
-    if retry_after:
+    if not retry_after:
+        return 2 ** attempt
+    try:
+        seconds = Decimal(retry_after)
+        if not seconds.is_finite() or seconds < 0:
+            return 2 ** attempt
+    except DecimalException:
         try:
-            seconds = int(retry_after)
-            if seconds >= 0:
-                return seconds
-        except ValueError:
-            try:
-                date = parsedate_to_datetime(retry_after)
-                if date.tzinfo is None:
-                    date = date.replace(tzinfo=timezone.utc)
-                return max(0, (date - datetime.now(timezone.utc)).total_seconds())
-            except (TypeError, ValueError, OverflowError):
-                pass
-    return 2 ** attempt
+            date = parsedate_to_datetime(retry_after)
+            if date.tzinfo is None:
+                date = date.replace(tzinfo=timezone.utc)
+            seconds = max(0, (date - datetime.now(timezone.utc)).total_seconds())
+        except (TypeError, ValueError, OverflowError):
+            return 2 ** attempt
+    return None if seconds > MAX_RETRY_DELAY_SECONDS else float(seconds)
 
 
 def response_details(body):
@@ -490,7 +513,10 @@ async def judge_case(case_id, model, job, judge_model, api_key, transport, execu
             total_cost += cost
         if success or not retry or attempt + 1 == MAX_ATTEMPTS:
             break
-        await asyncio.sleep(retry_delay(attempt, retry_after))
+        delay = retry_delay(attempt, retry_after)
+        if delay is None:
+            break
+        await asyncio.sleep(delay)
 
     verdicts = parse_verdicts(raw_response, job["hypotheses"]) if success else None
     if verdicts is None:
@@ -528,6 +554,10 @@ def request_missing_verdicts(journal_path, run_path, settings, jobs, journal, co
     if not missing:
         return
     api_key = read_api_key()
+    base_url = settings["openrouter_base_url"]
+    transport = post_judge
+    if base_url != DEFAULT_OPENROUTER_BASE_URL:
+        transport = partial(post_judge, base_url=base_url)
     if not run_path.exists():
         with atomic_text_file(run_path) as destination:
             json.dump({"date": datetime.now(timezone.utc).isoformat(), **settings}, destination, indent=2)
@@ -542,12 +572,14 @@ def request_missing_verdicts(journal_path, run_path, settings, jobs, journal, co
             destination.write("\r\n")
             destination.flush()
         asyncio.run(collect_judge_results(
-            missing, settings["judge_model"], api_key, concurrency, destination, journal, post_judge
+            missing, settings["judge_model"], api_key, concurrency, destination, journal, transport
         ))
 
 
 def review_judgments(args, model_paths, jobs, decisions, journal_path, run_path, pending_path):
     settings = judge_run_settings(args.dataset, model_paths, args.limit, args.judge_model)
+    if args.allow_paid:
+        settings["openrouter_base_url"] = read_openrouter_base_url()
     journal = read_journal(journal_path, run_path, settings, jobs)
     if args.allow_paid:
         request_missing_verdicts(journal_path, run_path, settings, jobs, journal, args.concurrency)
@@ -560,6 +592,12 @@ def review_judgments(args, model_paths, jobs, decisions, journal_path, run_path,
             f"See {pending_path}.",
             file=sys.stderr,
         )
+        seen = set()
+        for reference, hypothesis, *_ in pending:
+            pair = normalize(reference), normalize(hypothesis)
+            if pair not in seen:
+                seen.add(pair)
+                print(f"{' '.join(reference.split())} → {' '.join(hypothesis.split())}", file=sys.stderr)
     return not pending
 
 

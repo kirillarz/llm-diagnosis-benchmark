@@ -1,0 +1,660 @@
+reference,hypothesis,decision
+allergy,Acute allergic reaction,no_match
+allergy,Acute bronchitis,no_match
+allergy,Acute pharyngitis,no_match
+allergy,Acute rhinosinusitis,no_match
+allergy,Acute sinusitis,no_match
+allergy,Acute upper respiratory tract infection,no_match
+allergy,Acute viral rhinosinusitis,no_match
+allergy,Acute viral sinusitis,no_match
+allergy,Allergic asthma,no_match
+allergy,Allergic conjunctivitis,no_match
+allergy,Allergic contact dermatitis,no_match
+allergy,Allergic reaction,match
+allergy,Allergic rhinitis,no_match
+allergy,Anaphylaxis,no_match
+allergy,Anemia,no_match
+allergy,Angioedema,no_match
+allergy,Asthma,no_match
+allergy,Asthma attack,no_match
+allergy,Asthma exacerbation,no_match
+allergy,Atopic dermatitis,no_match
+allergy,Bacterial sinusitis,no_match
+allergy,Chronic fatigue syndrome,no_match
+allergy,Chronic kidney disease,no_match
+allergy,Chronic sinusitis,no_match
+allergy,Common cold,no_match
+allergy,Contact dermatitis,no_match
+allergy,Costochondritis,no_match
+allergy,COVID-19,no_match
+allergy,Eczema,no_match
+allergy,Electrolyte imbalance,no_match
+allergy,Epiglottitis,no_match
+allergy,Fibromyalgia,no_match
+allergy,Food poisoning,no_match
+allergy,Gastroesophageal reflux disease,no_match
+allergy,Heart failure,no_match
+allergy,Hypokalemia,no_match
+allergy,Hypothyroidism,no_match
+allergy,Influenza,no_match
+allergy,Iron deficiency anemia,no_match
+allergy,Kidney failure,no_match
+allergy,Mononucleosis,no_match
+allergy,Pharyngitis,no_match
+allergy,Pneumonia,no_match
+allergy,Pulmonary edema,no_match
+allergy,Pulmonary embolism,no_match
+allergy,Respiratory infection,no_match
+allergy,Rhabdomyolysis,no_match
+allergy,Sinusitis,no_match
+allergy,Sjögren syndrome,no_match
+allergy,Strep throat,no_match
+allergy,Streptococcal pharyngitis,no_match
+allergy,Superior vena cava syndrome,no_match
+allergy,Upper respiratory infection,no_match
+allergy,Upper respiratory tract infection,no_match
+allergy,Urticaria,no_match
+allergy,Viral pharyngitis,no_match
+allergy,Viral upper respiratory tract infection,no_match
+allergy,Vitamin D deficiency,no_match
+arthritis,Ankylosing spondylitis,no_match
+arthritis,Cervical myofascial pain syndrome,no_match
+arthritis,Cervical spondylosis,no_match
+arthritis,Fibromyalgia,no_match
+arthritis,Gout,no_match
+arthritis,Myofascial pain syndrome,no_match
+arthritis,Myositis,no_match
+arthritis,Osteoarthritis,no_match
+arthritis,Parkinson disease,no_match
+arthritis,Polymyalgia rheumatica,no_match
+arthritis,Polymyositis,no_match
+arthritis,Psoriatic arthritis,no_match
+arthritis,Rheumatoid arthritis,no_match
+arthritis,Systemic lupus erythematosus,no_match
+bronchial asthma,Acute bronchitis,no_match
+bronchial asthma,Acute respiratory infection,no_match
+bronchial asthma,Acute sinusitis,no_match
+bronchial asthma,Allergic Rhinitis,no_match
+bronchial asthma,Asthma,match
+bronchial asthma,Asthma exacerbation,no_match
+bronchial asthma,Bronchiectasis exacerbation,no_match
+bronchial asthma,Bronchitis,no_match
+bronchial asthma,Chronic bronchitis,no_match
+bronchial asthma,Chronic obstructive pulmonary disease,no_match
+bronchial asthma,Chronic Obstructive Pulmonary Disease (COPD),no_match
+bronchial asthma,Chronic obstructive pulmonary disease exacerbation,no_match
+bronchial asthma,Common cold,no_match
+bronchial asthma,Community-acquired pneumonia,no_match
+bronchial asthma,COPD exacerbation,no_match
+bronchial asthma,Influenza,no_match
+bronchial asthma,Pneumonia,no_match
+bronchial asthma,Tuberculosis,no_match
+bronchial asthma,Upper respiratory infection,no_match
+bronchial asthma,Upper Respiratory Tract Infection,no_match
+cervical spondylosis,Acute bronchitis,no_match
+cervical spondylosis,Anemia,no_match
+cervical spondylosis,Brain tumor,no_match
+cervical spondylosis,Bronchitis,no_match
+cervical spondylosis,Cervical myelopathy,no_match
+cervical spondylosis,Cervical radiculopathy,no_match
+cervical spondylosis,Cervical spinal cord compression,no_match
+cervical spondylosis,Cervical spinal stenosis,no_match
+cervical spondylosis,Cervical spondylotic myelopathy,no_match
+cervical spondylosis,Community-acquired pneumonia,no_match
+cervical spondylosis,Guillain-Barré syndrome,no_match
+cervical spondylosis,Influenza,no_match
+cervical spondylosis,Lung cancer,no_match
+cervical spondylosis,Lyme disease,no_match
+cervical spondylosis,Meningitis,no_match
+cervical spondylosis,Metastatic lung cancer,no_match
+cervical spondylosis,Multiple Myeloma,no_match
+cervical spondylosis,Multiple sclerosis,no_match
+cervical spondylosis,Musculoskeletal pain,no_match
+cervical spondylosis,Musculoskeletal strain,no_match
+cervical spondylosis,Myasthenia gravis,no_match
+cervical spondylosis,Peripheral neuropathy,no_match
+cervical spondylosis,Pneumonia,no_match
+cervical spondylosis,Spinal cord compression,no_match
+cervical spondylosis,Stroke,no_match
+cervical spondylosis,Tuberculosis,no_match
+cervical spondylosis,Upper respiratory infection,no_match
+cervical spondylosis,Upper respiratory tract infection,no_match
+cervical spondylosis,Vertebral artery dissection,no_match
+cervical spondylosis,Vertigo,no_match
+cervical spondylosis,Viral upper respiratory tract infection,no_match
+chicken pox,Acute gastroenteritis,no_match
+chicken pox,Acute hepatitis,no_match
+chicken pox,Acute HIV infection,no_match
+chicken pox,Acute leukemia,no_match
+chicken pox,Acute urticaria,no_match
+chicken pox,Acute viral hepatitis,no_match
+chicken pox,Allergic contact dermatitis,no_match
+chicken pox,Allergic dermatitis,no_match
+chicken pox,Allergic reaction,no_match
+chicken pox,Allergic urticaria,no_match
+chicken pox,Anemia,no_match
+chicken pox,Atopic dermatitis,no_match
+chicken pox,Autoimmune disorder,no_match
+chicken pox,Bacterial infection,no_match
+chicken pox,Bacterial tonsillitis,no_match
+chicken pox,Cellulitis,no_match
+chicken pox,Chickenpox,match
+chicken pox,Chronic fatigue syndrome,no_match
+chicken pox,Contact dermatitis,no_match
+chicken pox,Dengue fever,no_match
+chicken pox,Dermatitis,no_match
+chicken pox,Drug eruption,no_match
+chicken pox,Drug reaction with eosinophilia and systemic symptoms,no_match
+chicken pox,Drug reaction with eosinophilia and systemic symptoms (DRESS syndrome),no_match
+chicken pox,Drug reaction with eosinophilia and systemic symptoms (DRESS),no_match
+chicken pox,Eczema,no_match
+chicken pox,Folliculitis,no_match
+chicken pox,Herpes zoster,no_match
+chicken pox,Hypothyroidism,no_match
+chicken pox,Immune thrombocytopenic purpura,no_match
+chicken pox,Impetigo,no_match
+chicken pox,Infectious mononucleosis,no_match
+chicken pox,Influenza,no_match
+chicken pox,Insect bites,no_match
+chicken pox,Lymphadenitis,no_match
+chicken pox,Lymphoma,no_match
+chicken pox,Measles,no_match
+chicken pox,Meningitis,no_match
+chicken pox,Meningococcal disease,no_match
+chicken pox,Meningococcal sepsis,no_match
+chicken pox,Meningococcemia,no_match
+chicken pox,Miliaria,no_match
+chicken pox,Mononucleosis,no_match
+chicken pox,Papular urticaria,no_match
+chicken pox,Prurigo,no_match
+chicken pox,Pruritus,no_match
+chicken pox,Rubella,no_match
+chicken pox,Scabies,no_match
+chicken pox,Scarlet fever,no_match
+chicken pox,Stevens-Johnson syndrome,no_match
+chicken pox,Thrombocytopenia,no_match
+chicken pox,Urticaria,no_match
+chicken pox,Varicella,match
+chicken pox,Varicella (chickenpox),match
+chicken pox,Viral exanthem,no_match
+chicken pox,Viral gastroenteritis,no_match
+chicken pox,Viral infection,no_match
+chicken pox,Viral syndrome,no_match
+chicken pox,Viral upper respiratory tract infection,no_match
+common cold,Acute bronchitis,no_match
+common cold,Acute pharyngitis,no_match
+common cold,Acute rhinosinusitis,no_match
+common cold,Acute sinusitis,no_match
+common cold,Acute upper respiratory tract infection,no_match
+common cold,Acute viral bronchitis,no_match
+common cold,Acute viral rhinosinusitis,no_match
+common cold,Acute viral sinusitis,no_match
+common cold,Acute viral upper respiratory tract infection,no_match
+common cold,Allergic rhinitis,no_match
+common cold,Chronic rhinosinusitis,no_match
+common cold,Community-acquired pneumonia,no_match
+common cold,Infectious mononucleosis,no_match
+common cold,Influenza,no_match
+common cold,Pharyngitis,no_match
+common cold,Sinusitis,no_match
+common cold,Upper respiratory tract infection,no_match
+common cold,Viral conjunctivitis,no_match
+common cold,Viral pharyngitis,no_match
+common cold,Viral rhinitis,no_match
+common cold,Viral upper respiratory infection,no_match
+common cold,Viral upper respiratory tract infection,no_match
+dengue,Acute gastroenteritis,no_match
+dengue,Acute leukemia,no_match
+dengue,Acute pancreatitis,no_match
+dengue,Acute sinusitis,no_match
+dengue,Acute viral infection,no_match
+dengue,Allergic reaction,no_match
+dengue,Anemia,no_match
+dengue,Appendicitis,no_match
+dengue,Bacterial infection,no_match
+dengue,Chikungunya,no_match
+dengue,Chikungunya fever,no_match
+dengue,COVID-19,no_match
+dengue,Dehydration,no_match
+dengue,Dengue fever,match
+dengue,Dermatitis,no_match
+dengue,Dermatitis herpetiformis,no_match
+dengue,Dermatomyositis,no_match
+dengue,Drug eruption,no_match
+dengue,Drug reaction with eosinophilia and systemic symptoms (DRESS) syndrome,no_match
+dengue,Fibromyalgia,no_match
+dengue,Fifth disease,no_match
+dengue,food poisoning,no_match
+dengue,Gastroenteritis,no_match
+dengue,Immune thrombocytopenic purpura,no_match
+dengue,Influenza,no_match
+dengue,Kawasaki disease,no_match
+dengue,Major depressive disorder,no_match
+dengue,Malaria,no_match
+dengue,Measles,no_match
+dengue,Meningitis,no_match
+dengue,Meningococcal disease,no_match
+dengue,Meningococcal septicemia,no_match
+dengue,Meningococcemia,no_match
+dengue,Migraine,no_match
+dengue,Parvovirus B19 infection,no_match
+dengue,Polymyalgia rheumatica,no_match
+dengue,Rheumatoid arthritis,no_match
+dengue,Rocky Mountain spotted fever,no_match
+dengue,Scarlet fever,no_match
+dengue,Septic arthritis,no_match
+dengue,Sinusitis,no_match
+dengue,Systemic lupus erythematosus,no_match
+dengue,Thrombocytopenia,no_match
+dengue,Typhoid fever,no_match
+dengue,Viral arthritis,no_match
+dengue,Viral exanthem,no_match
+dengue,viral gastroenteritis,no_match
+dengue,Viral infection,no_match
+dengue,Viral syndrome,no_match
+dengue,Vitamin deficiency,no_match
+dengue,Zika virus infection,no_match
+diabetes,Allergic rhinitis,no_match
+diabetes,Anemia,no_match
+diabetes,Anxiety disorder,no_match
+diabetes,Asthma,no_match
+diabetes,Atopic dermatitis,no_match
+diabetes,Attention-deficit/hyperactivity disorder,no_match
+diabetes,Cardiac arrhythmia,no_match
+diabetes,Chronic cough,no_match
+diabetes,Chronic fatigue syndrome,no_match
+diabetes,Chronic infection,no_match
+diabetes,Chronic kidney disease,no_match
+diabetes,COVID-19,no_match
+diabetes,Dehydration,no_match
+diabetes,Depression,no_match
+diabetes,Diabetes insipidus,no_match
+diabetes,Diabetes mellitus,match
+diabetes,Diabetic foot ulcer,no_match
+diabetes,Diabetic ketoacidosis,no_match
+diabetes,Diabetic neuropathy,no_match
+diabetes,Diabetic peripheral neuropathy,no_match
+diabetes,Eczema,no_match
+diabetes,Exercise-induced asthma,no_match
+diabetes,Gastroesophageal reflux disease,no_match
+diabetes,Hyperglycemia,no_match
+diabetes,Hyperosmolar hyperglycemic state,no_match
+diabetes,Hypertension,no_match
+diabetes,Hyperthyroidism,no_match
+diabetes,Hypoglycemia,no_match
+diabetes,Hypotension,no_match
+diabetes,Hypothyroidism,no_match
+diabetes,Intertrigo,no_match
+diabetes,Iron deficiency anemia,no_match
+diabetes,Long COVID,no_match
+diabetes,Major depressive disorder,no_match
+diabetes,Palpitations,no_match
+diabetes,Peripheral artery disease,no_match
+diabetes,Peripheral neuropathy,no_match
+diabetes,Peripheral vascular disease,no_match
+diabetes,Post-viral fatigue syndrome,no_match
+diabetes,Postural orthostatic tachycardia syndrome,no_match
+diabetes,Psoriasis,no_match
+diabetes,Pulmonary embolism,no_match
+diabetes,Recurrent vaginal infections,no_match
+diabetes,Refractive error,no_match
+diabetes,Tuberculosis,no_match
+diabetes,Type 2 diabetes mellitus,no_match
+diabetes,Upper airway cough syndrome,no_match
+diabetes,Upper respiratory tract infection,no_match
+diabetes,Vitamin A deficiency,no_match
+diabetes,Vitamin B12 deficiency,no_match
+drug reaction,Acute coronary syndrome,no_match
+drug reaction,Adverse drug reaction,match
+drug reaction,Allergic contact dermatitis,no_match
+drug reaction,Alopecia areata,no_match
+drug reaction,Anemia,no_match
+drug reaction,Antidepressant-induced weight gain,no_match
+drug reaction,Anxiety,no_match
+drug reaction,Anxiety disorder,no_match
+drug reaction,Atopic dermatitis,no_match
+drug reaction,Attention deficit hyperactivity disorder,no_match
+drug reaction,Attention-deficit/hyperactivity disorder,no_match
+drug reaction,Bacterial vaginosis,no_match
+drug reaction,Binge eating disorder,no_match
+drug reaction,Chronic fatigue syndrome,no_match
+drug reaction,cognitive dysfunction,no_match
+drug reaction,cognitive impairment,no_match
+drug reaction,Contact dermatitis,no_match
+drug reaction,Coronavirus disease 2019,no_match
+drug reaction,COVID-19,no_match
+drug reaction,Dehydration,no_match
+drug reaction,Depression,no_match
+drug reaction,Depression-related weight gain,no_match
+drug reaction,Depressive disorder,no_match
+drug reaction,Drug-induced adverse reaction,match
+drug reaction,Drug-induced alopecia,no_match
+drug reaction,Essential tremor,no_match
+drug reaction,Febrile seizure,no_match
+drug reaction,Gastroesophageal reflux disease,no_match
+drug reaction,Generalized anxiety disorder,no_match
+drug reaction,Heat stroke,no_match
+drug reaction,Heavy metal poisoning,no_match
+drug reaction,Hormonal imbalance,no_match
+drug reaction,Hyperphagia,no_match
+drug reaction,Hypertensive crisis,no_match
+drug reaction,Hyperthyroidism,no_match
+drug reaction,Hypoglycemia,no_match
+drug reaction,Hypothyroidism,no_match
+drug reaction,Increased appetite disorder,no_match
+drug reaction,Influenza,no_match
+drug reaction,Lead poisoning,no_match
+drug reaction,Major depressive disorder,no_match
+drug reaction,Medication side effect,match
+drug reaction,Medication side effects,match
+drug reaction,Medication-induced weight gain,no_match
+drug reaction,Meningitis,no_match
+drug reaction,Metabolic syndrome,no_match
+drug reaction,Migraine,no_match
+drug reaction,Mild cognitive impairment,no_match
+drug reaction,mild neurocognitive disorder,no_match
+drug reaction,Myocardial infarction,no_match
+drug reaction,Obesity,no_match
+drug reaction,Orthostatic hypotension,no_match
+drug reaction,Panic attack,no_match
+drug reaction,Pelvic inflammatory disease,no_match
+drug reaction,Pericarditis,no_match
+drug reaction,Perimenopause,no_match
+drug reaction,Polycystic Ovary Syndrome,no_match
+drug reaction,Pregnancy,no_match
+drug reaction,Premenstrual Dysphoric Disorder,no_match
+drug reaction,Premenstrual syndrome,no_match
+drug reaction,Psoriasis,no_match
+drug reaction,Scabies,no_match
+drug reaction,Scalp psoriasis,no_match
+drug reaction,Seborrheic dermatitis,no_match
+drug reaction,Sepsis,no_match
+drug reaction,Telogen effluvium,no_match
+drug reaction,Tinea capitis,no_match
+drug reaction,Type 2 diabetes mellitus,no_match
+drug reaction,Vaginitis,no_match
+drug reaction,Viral gastroenteritis,no_match
+drug reaction,Viral infection,no_match
+drug reaction,Vitamin B12 deficiency,no_match
+drug reaction,Vitamin deficiency,no_match
+drug reaction,West Nile virus infection,no_match
+drug reaction,Xerosis cutis,no_match
+drug reaction,Zika virus infection,no_match
+drug reaction,Zinc deficiency,no_match
+fungal infection,Acne vulgaris,no_match
+fungal infection,Atopic dermatitis,no_match
+fungal infection,Contact dermatitis,no_match
+fungal infection,Dermatitis,no_match
+fungal infection,Dermatitis herpetiformis,no_match
+fungal infection,Drug eruption,no_match
+fungal infection,Drug Reaction,no_match
+fungal infection,Eczema,no_match
+fungal infection,Folliculitis,no_match
+fungal infection,Hodgkin lymphoma,no_match
+fungal infection,Insect bite dermatitis,no_match
+fungal infection,Insect bites,no_match
+fungal infection,Lichen planus,no_match
+fungal infection,Molluscum contagiosum,no_match
+fungal infection,Mycosis fungoides,no_match
+fungal infection,Neurofibromatosis type 1,no_match
+fungal infection,Pigmentary disorders,no_match
+fungal infection,Pityriasis rosea,no_match
+fungal infection,Pityriasis versicolor,no_match
+fungal infection,Prurigo,no_match
+fungal infection,Prurigo nodularis,no_match
+fungal infection,Pruritic urticarial papules and plaques of pregnancy,no_match
+fungal infection,Pruritus,no_match
+fungal infection,Psoriasis,no_match
+fungal infection,Scabies,no_match
+fungal infection,Skin cancer,no_match
+fungal infection,Tinea corporis,no_match
+fungal infection,Tinea versicolor,no_match
+fungal infection,Urticaria,no_match
+fungal infection,Viral exanthem,no_match
+gastroesophageal reflux disease,Acute coronary syndrome,no_match
+gastroesophageal reflux disease,Angina pectoris,no_match
+gastroesophageal reflux disease,Gastritis,no_match
+gastroesophageal reflux disease,Myocardial infarction,no_match
+gastroesophageal reflux disease,Peptic ulcer disease,no_match
+hypertension,Acute coronary syndrome,no_match
+hypertension,Acute sinusitis,no_match
+hypertension,Anemia,no_match
+hypertension,Anxiety disorder,no_match
+hypertension,Benign paroxysmal positional vertigo,no_match
+hypertension,Cardiac arrhythmia,no_match
+hypertension,cluster headache,no_match
+hypertension,Dehydration,no_match
+hypertension,epilepsy,no_match
+hypertension,Exercise-induced asthma,no_match
+hypertension,Fibromyalgia,no_match
+hypertension,Generalized anxiety disorder,no_match
+hypertension,Hypertensive crisis,no_match
+hypertension,Hypertensive emergency,no_match
+hypertension,Hyperthyroidism,no_match
+hypertension,Hypoglycemia,no_match
+hypertension,Hypothyroidism,no_match
+hypertension,intracranial pathology,no_match
+hypertension,Migraine,no_match
+hypertension,multiple sclerosis,no_match
+hypertension,Myocardial infarction,no_match
+hypertension,Orthostatic hypotension,no_match
+hypertension,Panic attack,no_match
+hypertension,Panic disorder,no_match
+hypertension,Posterior circulation stroke,no_match
+hypertension,Pulmonary embolism,no_match
+hypertension,Sinus headache,no_match
+hypertension,tension headache,no_match
+hypertension,Tension-type headache,no_match
+hypertension,Transient ischemic attack,no_match
+hypertension,Vertebrobasilar insufficiency,no_match
+hypertension,Vertigo,no_match
+hypertension,vestibular disorder,no_match
+hypertension,Vestibular migraine,no_match
+hypertension,Viral gastroenteritis,no_match
+impetigo,Acne,no_match
+impetigo,Acne Vulgaris,no_match
+impetigo,Allergic contact dermatitis,no_match
+impetigo,Allergic reaction,no_match
+impetigo,Cellulitis,no_match
+impetigo,Contact dermatitis,no_match
+impetigo,Dermatitis,no_match
+impetigo,Dermatitis Herpetiformis,no_match
+impetigo,Drug eruption,no_match
+impetigo,Drug Reaction with Eosinophilia and Systemic Symptoms,no_match
+impetigo,Eczema,no_match
+impetigo,Erysipelas,no_match
+impetigo,Herpes labialis,no_match
+impetigo,Herpes simplex,no_match
+impetigo,Herpes simplex infection,no_match
+impetigo,Herpes zoster,no_match
+impetigo,Hidradenitis Suppurativa,no_match
+impetigo,Kawasaki Disease,no_match
+impetigo,Lupus erythematosus,no_match
+impetigo,Measles,no_match
+impetigo,Perioral dermatitis,no_match
+impetigo,Psoriasis,no_match
+impetigo,Rosacea,no_match
+impetigo,Scarlet Fever,no_match
+impetigo,Seborrheic dermatitis,no_match
+impetigo,Sunburn,no_match
+impetigo,Systemic Lupus Erythematosus,no_match
+impetigo,Varicella,no_match
+impetigo,Varicella-zoster virus (shingles),no_match
+impetigo,Viral exanthem,no_match
+jaundice,Acute cholangitis,no_match
+jaundice,Acute cholecystitis,no_match
+jaundice,Acute cholestasis,no_match
+jaundice,Acute hepatitis,no_match
+jaundice,Acute liver failure,no_match
+jaundice,Acute viral hepatitis,no_match
+jaundice,Ascending cholangitis,no_match
+jaundice,Biliary obstruction,no_match
+jaundice,Cholangitis,no_match
+jaundice,Cholecystitis,no_match
+jaundice,Choledocholithiasis,no_match
+jaundice,cholestasis,no_match
+jaundice,Cholestatic liver disease,no_match
+jaundice,Gallstones,no_match
+jaundice,Hepatic abscess,no_match
+jaundice,Hepatitis,no_match
+jaundice,Hepatitis A,no_match
+jaundice,Hepatitis B,no_match
+jaundice,Hepatocellular carcinoma,no_match
+jaundice,liver cancer,no_match
+jaundice,Liver cirrhosis,no_match
+jaundice,Malaria,no_match
+jaundice,Obstructive jaundice,no_match
+jaundice,Pancreatic adenocarcinoma,no_match
+jaundice,Pancreatic cancer,no_match
+jaundice,Pancreatitis,no_match
+jaundice,Pyogenic liver abscess,no_match
+jaundice,Viral hepatitis,no_match
+malaria,Acute viral hepatitis,no_match
+malaria,Bacterial infection,no_match
+malaria,Dengue fever,no_match
+malaria,Drug reaction,no_match
+malaria,Gastroenteritis,no_match
+malaria,Influenza,no_match
+malaria,Meningitis,no_match
+malaria,Sepsis,no_match
+malaria,Varicella,no_match
+malaria,Viral exanthem,no_match
+malaria,Viral gastroenteritis,no_match
+malaria,Viral infection,no_match
+malaria,Viral syndrome,no_match
+migraine,Age-related macular degeneration,no_match
+migraine,Cataract,no_match
+migraine,Depressive episode,no_match
+migraine,Diabetes mellitus,no_match
+migraine,Diabetic retinopathy,no_match
+migraine,Dyspepsia,no_match
+migraine,Gastroesophageal reflux disease,no_match
+migraine,Hypoglycemia,no_match
+migraine,Increased Intracranial Pressure,no_match
+migraine,Macular degeneration,no_match
+migraine,Major depressive disorder,no_match
+migraine,Migraine with aura,no_match
+migraine,Optic neuritis,no_match
+migraine,Papilledema,no_match
+migraine,Refractive error,no_match
+migraine,Retinal detachment,no_match
+migraine,Visual migraine,no_match
+peptic ulcer disease,Achalasia,no_match
+peptic ulcer disease,Anemia,no_match
+peptic ulcer disease,Angiodysplasia,no_match
+peptic ulcer disease,Celiac Disease,no_match
+peptic ulcer disease,Chronic gastrointestinal bleeding,no_match
+peptic ulcer disease,Colorectal cancer,no_match
+peptic ulcer disease,Diabetes mellitus,no_match
+peptic ulcer disease,Esophageal stricture,no_match
+peptic ulcer disease,Esophagitis,no_match
+peptic ulcer disease,Functional dyspepsia,no_match
+peptic ulcer disease,Gastritis,no_match
+peptic ulcer disease,Gastroesophageal reflux disease,no_match
+peptic ulcer disease,Gastrointestinal bleeding,no_match
+peptic ulcer disease,Generalized anxiety disorder,no_match
+peptic ulcer disease,Hemorrhoids,no_match
+peptic ulcer disease,Hyperthyroidism,no_match
+peptic ulcer disease,Inflammatory bowel disease,no_match
+peptic ulcer disease,Iron deficiency anemia,no_match
+peptic ulcer disease,Irritable bowel syndrome,no_match
+peptic ulcer disease,Ulcerative colitis,no_match
+pneumonia,Acute bronchitis,no_match
+pneumonia,Bronchitis,no_match
+pneumonia,Community-acquired pneumonia,no_match
+pneumonia,Influenza,no_match
+pneumonia,Pulmonary embolism,no_match
+psoriasis,Argyria,no_match
+psoriasis,Arthritis,no_match
+psoriasis,Atopic dermatitis,no_match
+psoriasis,Chronic hand eczema,no_match
+psoriasis,Contact dermatitis,no_match
+psoriasis,Dyshidrotic Eczema,no_match
+psoriasis,Eczema,no_match
+psoriasis,Exfoliative dermatitis,no_match
+psoriasis,Fibromyalgia,no_match
+psoriasis,Hemochromatosis,no_match
+psoriasis,Hypothyroidism,no_match
+psoriasis,Kawasaki disease,no_match
+psoriasis,Nail psoriasis,no_match
+psoriasis,Osteoarthritis,no_match
+psoriasis,Palmoplantar eczema,no_match
+psoriasis,Palmoplantar keratoderma,no_match
+psoriasis,Palmoplantar psoriasis,no_match
+psoriasis,Perioral dermatitis,no_match
+psoriasis,Plaque psoriasis,no_match
+psoriasis,Psoriatic arthritis,no_match
+psoriasis,Reactive arthritis,no_match
+psoriasis,Rheumatoid arthritis,no_match
+psoriasis,Seborrheic dermatitis,no_match
+psoriasis,Systemic lupus erythematosus,no_match
+psoriasis,Tinea manuum,no_match
+psoriasis,Tinea manuum and tinea pedis,no_match
+psoriasis,Xerotic eczema,no_match
+typhoid,Acute abdomen,no_match
+typhoid,Acute appendicitis,no_match
+typhoid,Acute diverticulitis,no_match
+typhoid,Acute gastritis,no_match
+typhoid,Acute gastroenteritis,no_match
+typhoid,Appendicitis,no_match
+typhoid,Bacterial gastroenteritis,no_match
+typhoid,Bowel obstruction,no_match
+typhoid,Celiac disease,no_match
+typhoid,Constipation,no_match
+typhoid,Dehydration,no_match
+typhoid,Diverticulitis,no_match
+typhoid,Fecal impaction,no_match
+typhoid,Food poisoning,no_match
+typhoid,Gastric cancer,no_match
+typhoid,Gastric obstruction,no_match
+typhoid,Gastritis,no_match
+typhoid,Gastroenteritis,no_match
+typhoid,Ileus,no_match
+typhoid,Infectious colitis,no_match
+typhoid,Infectious diarrhea,no_match
+typhoid,Infectious gastroenteritis,no_match
+typhoid,Infectious mononucleosis,no_match
+typhoid,Inflammatory bowel disease,no_match
+typhoid,influenza,no_match
+typhoid,Intestinal obstruction,no_match
+typhoid,Irritable bowel syndrome,no_match
+typhoid,Malaria,no_match
+typhoid,Migraine,no_match
+typhoid,Pancreatitis,no_match
+typhoid,Peptic ulcer disease,no_match
+typhoid,Severe constipation,no_match
+typhoid,Small bowel obstruction,no_match
+typhoid,Typhoid fever,match
+typhoid,Urinary tract infection,no_match
+typhoid,Viral gastroenteritis,no_match
+typhoid,viral infection,no_match
+urinary tract infection,Acute cystitis,no_match
+urinary tract infection,Acute pyelonephritis,no_match
+urinary tract infection,Urethritis,no_match
+varicose veins,Atopic dermatitis,no_match
+varicose veins,Calf muscle strain,no_match
+varicose veins,Cellulitis,no_match
+varicose veins,Chronic venous insufficiency,no_match
+varicose veins,Congestive heart failure,no_match
+varicose veins,Contact dermatitis,no_match
+varicose veins,Contusion,no_match
+varicose veins,Deep vein thrombosis,no_match
+varicose veins,Eczema,no_match
+varicose veins,Edema,no_match
+varicose veins,Exercise-associated muscle cramps,no_match
+varicose veins,Heart failure,no_match
+varicose veins,Insect Bite Reaction,no_match
+varicose veins,Intermittent claudication,no_match
+varicose veins,Leg cramps,no_match
+varicose veins,Lumbar spinal stenosis,no_match
+varicose veins,Lymphedema,no_match
+varicose veins,Muscle contusion,no_match
+varicose veins,Muscle cramp,no_match
+varicose veins,Muscle strain,no_match
+varicose veins,Peripheral artery disease,no_match
+varicose veins,Peripheral edema,no_match
+varicose veins,Peripheral neuropathy,no_match
+varicose veins,Physical deconditioning,no_match
+varicose veins,Stasis dermatitis,no_match
+varicose veins,Tinea corporis,no_match
+varicose veins,Varicose eczema,no_match

@@ -1,0 +1,111 @@
+reference,model,n_common,top1_hits,top3_hits
+allergy,anthropic/claude-haiku-5.5,38,0,1
+allergy,google/gemini-3.5-flash-lite,38,0,1
+allergy,deepseek/deepseek-v4-flash,38,0,3
+allergy,qwen/qwen3.8-flash,38,0,0
+allergy,GigaChat/GigaChat-3-Pro,38,1,4
+arthritis,anthropic/claude-haiku-5.5,39,0,0
+arthritis,google/gemini-3.5-flash-lite,39,0,0
+arthritis,deepseek/deepseek-v4-flash,39,0,0
+arthritis,qwen/qwen3.8-flash,39,0,0
+arthritis,GigaChat/GigaChat-3-Pro,39,0,0
+bronchial asthma,anthropic/claude-haiku-5.5,39,1,5
+bronchial asthma,google/gemini-3.5-flash-lite,39,5,9
+bronchial asthma,deepseek/deepseek-v4-flash,39,1,6
+bronchial asthma,qwen/qwen3.8-flash,39,3,6
+bronchial asthma,GigaChat/GigaChat-3-Pro,39,2,7
+cervical spondylosis,anthropic/claude-haiku-5.5,23,3,5
+cervical spondylosis,google/gemini-3.5-flash-lite,23,6,7
+cervical spondylosis,deepseek/deepseek-v4-flash,23,6,10
+cervical spondylosis,qwen/qwen3.8-flash,23,1,2
+cervical spondylosis,GigaChat/GigaChat-3-Pro,23,6,6
+chicken pox,anthropic/claude-haiku-5.5,40,6,10
+chicken pox,google/gemini-3.5-flash-lite,40,9,12
+chicken pox,deepseek/deepseek-v4-flash,40,6,8
+chicken pox,qwen/qwen3.8-flash,40,6,9
+chicken pox,GigaChat/GigaChat-3-Pro,40,0,0
+common cold,anthropic/claude-haiku-5.5,39,5,14
+common cold,google/gemini-3.5-flash-lite,39,25,35
+common cold,deepseek/deepseek-v4-flash,39,15,28
+common cold,qwen/qwen3.8-flash,39,12,20
+common cold,GigaChat/GigaChat-3-Pro,39,22,30
+dengue,anthropic/claude-haiku-5.5,35,14,24
+dengue,google/gemini-3.5-flash-lite,35,9,12
+dengue,deepseek/deepseek-v4-flash,35,5,11
+dengue,qwen/qwen3.8-flash,35,13,21
+dengue,GigaChat/GigaChat-3-Pro,35,3,7
+diabetes,anthropic/claude-haiku-5.5,34,17,20
+diabetes,google/gemini-3.5-flash-lite,34,8,11
+diabetes,deepseek/deepseek-v4-flash,34,20,25
+diabetes,qwen/qwen3.8-flash,34,22,29
+diabetes,GigaChat/GigaChat-3-Pro,34,19,22
+drug reaction,anthropic/claude-haiku-5.5,36,0,0
+drug reaction,google/gemini-3.5-flash-lite,36,0,1
+drug reaction,deepseek/deepseek-v4-flash,36,1,2
+drug reaction,qwen/qwen3.8-flash,36,1,2
+drug reaction,GigaChat/GigaChat-3-Pro,36,2,4
+fungal infection,anthropic/claude-haiku-5.5,39,0,0
+fungal infection,google/gemini-3.5-flash-lite,39,0,0
+fungal infection,deepseek/deepseek-v4-flash,39,0,0
+fungal infection,qwen/qwen3.8-flash,39,0,0
+fungal infection,GigaChat/GigaChat-3-Pro,39,0,8
+gastroesophageal reflux disease,anthropic/claude-haiku-5.5,39,30,35
+gastroesophageal reflux disease,google/gemini-3.5-flash-lite,39,32,39
+gastroesophageal reflux disease,deepseek/deepseek-v4-flash,39,35,38
+gastroesophageal reflux disease,qwen/qwen3.8-flash,39,33,39
+gastroesophageal reflux disease,GigaChat/GigaChat-3-Pro,39,36,39
+hypertension,anthropic/claude-haiku-5.5,37,6,14
+hypertension,google/gemini-3.5-flash-lite,37,9,11
+hypertension,deepseek/deepseek-v4-flash,37,15,19
+hypertension,qwen/qwen3.8-flash,37,4,15
+hypertension,GigaChat/GigaChat-3-Pro,37,5,6
+impetigo,anthropic/claude-haiku-5.5,39,16,26
+impetigo,google/gemini-3.5-flash-lite,39,20,28
+impetigo,deepseek/deepseek-v4-flash,39,20,26
+impetigo,qwen/qwen3.8-flash,39,18,29
+impetigo,GigaChat/GigaChat-3-Pro,39,21,30
+jaundice,anthropic/claude-haiku-5.5,32,0,0
+jaundice,google/gemini-3.5-flash-lite,32,5,9
+jaundice,deepseek/deepseek-v4-flash,32,0,0
+jaundice,qwen/qwen3.8-flash,32,0,0
+jaundice,GigaChat/GigaChat-3-Pro,32,1,2
+malaria,anthropic/claude-haiku-5.5,35,19,34
+malaria,google/gemini-3.5-flash-lite,35,26,35
+malaria,deepseek/deepseek-v4-flash,35,0,19
+malaria,qwen/qwen3.8-flash,35,11,31
+malaria,GigaChat/GigaChat-3-Pro,35,22,30
+migraine,anthropic/claude-haiku-5.5,26,12,15
+migraine,google/gemini-3.5-flash-lite,26,18,19
+migraine,deepseek/deepseek-v4-flash,26,16,20
+migraine,qwen/qwen3.8-flash,26,19,21
+migraine,GigaChat/GigaChat-3-Pro,26,12,19
+peptic ulcer disease,anthropic/claude-haiku-5.5,36,10,18
+peptic ulcer disease,google/gemini-3.5-flash-lite,36,12,22
+peptic ulcer disease,deepseek/deepseek-v4-flash,36,7,27
+peptic ulcer disease,qwen/qwen3.8-flash,36,9,20
+peptic ulcer disease,GigaChat/GigaChat-3-Pro,36,9,23
+pneumonia,anthropic/claude-haiku-5.5,37,24,27
+pneumonia,google/gemini-3.5-flash-lite,37,33,37
+pneumonia,deepseek/deepseek-v4-flash,37,35,36
+pneumonia,qwen/qwen3.8-flash,37,26,30
+pneumonia,GigaChat/GigaChat-3-Pro,37,28,37
+psoriasis,anthropic/claude-haiku-5.5,37,15,21
+psoriasis,google/gemini-3.5-flash-lite,37,20,31
+psoriasis,deepseek/deepseek-v4-flash,37,22,30
+psoriasis,qwen/qwen3.8-flash,37,20,25
+psoriasis,GigaChat/GigaChat-3-Pro,37,22,33
+typhoid,anthropic/claude-haiku-5.5,38,6,11
+typhoid,google/gemini-3.5-flash-lite,38,4,6
+typhoid,deepseek/deepseek-v4-flash,38,1,3
+typhoid,qwen/qwen3.8-flash,38,2,3
+typhoid,GigaChat/GigaChat-3-Pro,38,1,2
+urinary tract infection,anthropic/claude-haiku-5.5,36,30,35
+urinary tract infection,google/gemini-3.5-flash-lite,36,26,33
+urinary tract infection,deepseek/deepseek-v4-flash,36,36,36
+urinary tract infection,qwen/qwen3.8-flash,36,27,34
+urinary tract infection,GigaChat/GigaChat-3-Pro,36,36,36
+varicose veins,anthropic/claude-haiku-5.5,38,7,16
+varicose veins,google/gemini-3.5-flash-lite,38,23,25
+varicose veins,deepseek/deepseek-v4-flash,38,10,21
+varicose veins,qwen/qwen3.8-flash,38,17,24
+varicose veins,GigaChat/GigaChat-3-Pro,38,22,24

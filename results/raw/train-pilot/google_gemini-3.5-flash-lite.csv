@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-train-0001,google/gemini-3.5-flash-lite,Cervical spondylotic myelopathy,Amyotrophic lateral sclerosis,Multiple sclerosis,"{""abstained"": false, ""diagnoses"": [""Cervical spondylotic myelopathy"", ""Amyotrophic lateral sclerosis"", ""Multiple sclerosis""]}",1444,0.01760209,ok
+gretel-train-0004,google/gemini-3.5-flash-lite,Rheumatoid arthritis,Polymyalgia rheumatica,Fibromyalgia,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Polymyalgia rheumatica"", ""Fibromyalgia""]}",1975,0.01684771,ok
+gretel-train-0005,google/gemini-3.5-flash-lite,Dengue,Zika virus disease,Chikungunya,"{""abstained"": false, ""diagnoses"": [""Dengue"", ""Zika virus disease"", ""Chikungunya""]}",1044,0.0162969,ok
+gretel-train-0003,google/gemini-3.5-flash-lite,Cystitis,Kidney stone,Pyelonephritis,"{""abstained"": false, ""diagnoses"": [""Cystitis"", ""Kidney stone"", ""Pyelonephritis""]}",2509,0.01593767,ok
+gretel-train-0002,google/gemini-3.5-flash-lite,Herpes labialis,Impetigo,Contact dermatitis,"{""abstained"": false, ""diagnoses"": [""Herpes labialis"", ""Impetigo"", ""Contact dermatitis""]}",2976,0.01578201,ok
+gretel-train-0006,google/gemini-3.5-flash-lite,Acute bronchitis,Influenza,Common cold,"{""abstained"": false, ""diagnoses"": [""Acute bronchitis"", ""Influenza"", ""Common cold""]}",2132,0.01514314,ok
+gretel-train-0007,google/gemini-3.5-flash-lite,Dengue,Measles,Scarlet fever,"{""abstained"": false, ""diagnoses"": [""Dengue"", ""Measles"", ""Scarlet fever""]}",1959,0.01533896,ok
+gretel-train-0008,google/gemini-3.5-flash-lite,Gastroenteritis,Migraine,Viral upper respiratory tract infection,"{""abstained"": false, ""diagnoses"": [""Gastroenteritis"", ""Migraine"", ""Viral upper respiratory tract infection""]}",1578,0.01634479,ok
+gretel-train-0009,google/gemini-3.5-flash-lite,Impetigo,Contact dermatitis,Seborrheic dermatitis,"{""abstained"": false, ""diagnoses"": [""Impetigo"", ""Contact dermatitis"", ""Seborrheic dermatitis""]}",1779,0.0162969,ok
+gretel-train-0010,google/gemini-3.5-flash-lite,Eczema,Pityriasis versicolor,Xerosis,"{""abstained"": false, ""diagnoses"": [""Eczema"", ""Pityriasis versicolor"", ""Xerosis""]}",1590,0.0165723,ok

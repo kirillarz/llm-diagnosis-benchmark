@@ -1,0 +1,6 @@
+model,scoring_mode,n_expected,n_ok,n_abstained,n_parse_error,n_api_error,n_missing,n_common,top1_accuracy,top3_accuracy,mrr_at_3,abstention_rate,n_latency,latency_median_ms,n_cost,cost_total_rub
+anthropic/claude-haiku-5.5,judged,10,10,0,0,0,0,10,0.4,0.7,0.5166666666666667,0.0,10,2322.0,10,0.18145716
+google/gemini-3.5-flash-lite,judged,10,10,0,0,0,0,10,0.3,0.5,0.38333333333333336,0.0,10,1869.0,10,0.16216247
+deepseek/deepseek-v4-flash,judged,10,10,0,0,0,0,10,0.4,0.6,0.5,0.0,10,1822.5,10,0.07328980
+qwen/qwen3.8-flash,judged,10,10,0,0,0,0,10,0.4,0.5,0.45,0.0,10,5633.0,10,0.23311158
+GigaChat/GigaChat-3-Pro,judged,10,10,0,0,0,0,10,0.5,0.6,0.55,0.0,10,1343.0,10,1.63305258

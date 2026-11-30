@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-train-0003,qwen/qwen3.8-flash,Urinary tract infection,Pyelonephritis,Kidney stones,"{""abstained"": false, ""diagnoses"": [""Urinary tract infection"", ""Pyelonephritis"", ""Kidney stones""]}",4803,0.0175842,ok
+gretel-train-0005,qwen/qwen3.8-flash,Dengue fever,Chikungunya,Measles,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Chikungunya"", ""Measles""]}",3185,0.01761235,ok
+gretel-train-0002,qwen/qwen3.8-flash,Herpes simplex infection,Impetigo,Herpes zoster,"{""abstained"": false, ""diagnoses"": [""Herpes simplex infection"", ""Impetigo"", ""Herpes zoster""]}",5835,0.02755808,ok
+gretel-train-0008,qwen/qwen3.8-flash,Viral gastroenteritis,Influenza,Migraine,"{""abstained"": false, ""diagnoses"": [""Viral gastroenteritis"", ""Influenza"", ""Migraine""]}",2993,0.01203129,ok
+gretel-train-0001,qwen/qwen3.8-flash,Cervical myelopathy,Spinal cord compression,Multiple sclerosis,"{""abstained"": false, ""diagnoses"": [""Cervical myelopathy"", ""Spinal cord compression"", ""Multiple sclerosis""]}",7817,0.03442707,ok
+gretel-train-0004,qwen/qwen3.8-flash,Rheumatoid arthritis,Osteoarthritis,Polymyalgia rheumatica,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Osteoarthritis"", ""Polymyalgia rheumatica""]}",8041,0.03458777,ok
+gretel-train-0007,qwen/qwen3.8-flash,Dengue fever,Measles,Chikungunya,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Measles"", ""Chikungunya""]}",5431,0.0291592,ok
+gretel-train-0009,qwen/qwen3.8-flash,Impetigo,Seborrheic dermatitis,Contact dermatitis,"{""abstained"": false, ""diagnoses"": [""Impetigo"", ""Seborrheic dermatitis"", ""Contact dermatitis""]}",4846,0.02371187,ok
+gretel-train-0010,qwen/qwen3.8-flash,Atopic dermatitis,Psoriasis,Seborrheic dermatitis,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Psoriasis"", ""Seborrheic dermatitis""]}",6086,0.01534145,ok
+gretel-train-0006,qwen/qwen3.8-flash,Acute upper respiratory tract infection,Influenza,Acute bronchitis,"{""abstained"": false, ""diagnoses"": [""Acute upper respiratory tract infection"", ""Influenza"", ""Acute bronchitis""]}",11283,0.0210983,ok

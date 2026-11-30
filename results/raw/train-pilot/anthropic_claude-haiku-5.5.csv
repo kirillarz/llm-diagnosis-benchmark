@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-train-0004,anthropic/claude-haiku-5.5,Rheumatoid arthritis,Polymyositis,Systemic lupus erythematosus,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Polymyositis"", ""Systemic lupus erythematosus""]}",2106,0.01693153,ok
+gretel-train-0003,anthropic/claude-haiku-5.5,Urinary tract infection,Pyelonephritis,Kidney stone,"{""abstained"": false, ""diagnoses"": [""Urinary tract infection"", ""Pyelonephritis"", ""Kidney stone""]}",2366,0.01537488,ok
+gretel-train-0001,anthropic/claude-haiku-5.5,Cervical spondylotic myelopathy,Guillain-Barré syndrome,Spinal cord compression,"{""abstained"": false, ""diagnoses"": [""Cervical spondylotic myelopathy"", ""Guillain-Barré syndrome"", ""Spinal cord compression""]}",2698,0.02516979,ok
+gretel-train-0002,anthropic/claude-haiku-5.5,Herpes zoster,Impetigo,Erysipelas,"{""abstained"": false, ""diagnoses"": [""Herpes zoster"", ""Impetigo"", ""Erysipelas""]}",2806,0.0204759,ok
+gretel-train-0006,anthropic/claude-haiku-5.5,Influenza,Acute pharyngitis,Common cold,"{""abstained"": false, ""diagnoses"": [""Influenza"", ""Acute pharyngitis"", ""Common cold""]}",1259,0.00689714,ok
+gretel-train-0005,anthropic/claude-haiku-5.5,Dengue fever,Measles,Chikungunya,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Measles"", ""Chikungunya""]}",2278,0.0196856,ok
+gretel-train-0007,anthropic/claude-haiku-5.5,Dengue fever,Measles,Chikungunya,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Measles"", ""Chikungunya""]}",1807,0.01672797,ok
+gretel-train-0008,anthropic/claude-haiku-5.5,Influenza,Viral gastroenteritis,Dengue fever,"{""abstained"": false, ""diagnoses"": [""Influenza"", ""Viral gastroenteritis"", ""Dengue fever""]}",2256,0.01714707,ok
+gretel-train-0009,anthropic/claude-haiku-5.5,Impetigo,Perioral dermatitis,Contact dermatitis,"{""abstained"": false, ""diagnoses"": [""Impetigo"", ""Perioral dermatitis"", ""Contact dermatitis""]}",2632,0.01682376,ok
+gretel-train-0010,anthropic/claude-haiku-5.5,Pityriasis rosea,Tinea versicolor,Atopic dermatitis,"{""abstained"": false, ""diagnoses"": [""Pityriasis rosea"", ""Tinea versicolor"", ""Atopic dermatitis""]}",2949,0.02622352,ok

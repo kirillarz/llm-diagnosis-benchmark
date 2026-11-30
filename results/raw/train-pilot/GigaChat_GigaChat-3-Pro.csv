@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-train-0004,GigaChat/GigaChat-3-Pro,Rheumatoid arthritis,Fibromyalgia,Polymyalgia rheumatica,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Fibromyalgia"", ""Polymyalgia rheumatica""]}",1587,0.16573206,ok
+gretel-train-0003,GigaChat/GigaChat-3-Pro,Urinary Tract Infection,Kidney Infection,Kidney Stones,"{""abstained"": false, ""diagnoses"": [""Urinary Tract Infection"", ""Kidney Infection"", ""Kidney Stones""]}",1866,0.16383912,ok
+gretel-train-0002,GigaChat/GigaChat-3-Pro,Impetigo,Herpes simplex infection,Cellulitis,"{""abstained"": false, ""diagnoses"": [""Impetigo"", ""Herpes simplex infection"", ""Cellulitis""]}",2385,0.16305126,ok
+gretel-train-0005,GigaChat/GigaChat-3-Pro,Dengue fever,Measles,Meningitis,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Measles"", ""Meningitis""]}",810,0.16321791,ok
+gretel-train-0001,GigaChat/GigaChat-3-Pro,Cervical myelopathy,Multiple sclerosis,Brain tumor,"{""abstained"": false, ""diagnoses"": [""Cervical myelopathy"", ""Multiple sclerosis"", ""Brain tumor""]}",3039,0.16341042,ok
+gretel-train-0006,GigaChat/GigaChat-3-Pro,Influenza,Common cold,Pharyngitis,"{""abstained"": false, ""diagnoses"": [""Influenza"", ""Common cold"", ""Pharyngitis""]}",836,0.1623766,ok
+gretel-train-0008,GigaChat/GigaChat-3-Pro,Gastroenteritis,Influenza,Migraine,"{""abstained"": false, ""diagnoses"": [""Gastroenteritis"", ""Influenza"", ""Migraine""]}",997,0.16284093,ok
+gretel-train-0007,GigaChat/GigaChat-3-Pro,Dengue fever,Measles,Malaria,"{""abstained"": false, ""diagnoses"": [""Dengue fever"", ""Measles"", ""Malaria""]}",1702,0.1621226,ok
+gretel-train-0009,GigaChat/GigaChat-3-Pro,Impetigo,Perioral dermatitis,Cellulitis,"{""abstained"": false, ""diagnoses"": [""Impetigo"", ""Perioral dermatitis"", ""Cellulitis""]}",940,0.16393624,ok
+gretel-train-0010,GigaChat/GigaChat-3-Pro,Atopic dermatitis,Psoriasis,Contact dermatitis,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Psoriasis"", ""Contact dermatitis""]}",1099,0.16252544,ok

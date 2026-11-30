@@ -1,0 +1,50 @@
+{
+  "base_url": "https://polza.ai/api/v1",
+  "dataset": "data/train-dataset.jsonl",
+  "dataset_sha256": "1395cdbf09a62ea7a4f53cf021d4884b4fe70abde87d73a232449d81f56737ce",
+  "prompt": "prompt.txt",
+  "prompt_sha256": "a851ca9ab1a19914c6edc6c4332f0f84d7b0b4aea9f15076b1b3d725e8a51dce",
+  "prompt_text": "You are taking part in a research benchmark on diagnostic reasoning. The next message contains one patient complaint. The complaint may be written in any language and may be informal.\r\n\r\nTask: based only on the complaint, name up to three of the most likely diagnoses, ordered from the most likely to the least likely.\r\n\r\nRules:\r\n- Write every diagnosis in English, as a short standard name of a disease or condition. Do not give symptoms, tests, treatments, explanations or probabilities.\r\n- Give between one and three diagnoses.\r\n- If the complaint does not contain enough information to propose any diagnosis, abstain instead of guessing.\r\n\r\nOutput format: reply with exactly one JSON object and nothing else. Do not use Markdown, code fences, or any text before or after the object.\r\n- To give diagnoses: {\"abstained\": false, \"diagnoses\": [\"First hypothesis\", \"Second hypothesis\"]}\r\n- To abstain: {\"abstained\": true, \"diagnoses\": []}\r\n",
+  "limit": 10,
+  "selected_ids": [
+    "gretel-train-0001",
+    "gretel-train-0002",
+    "gretel-train-0003",
+    "gretel-train-0004",
+    "gretel-train-0005",
+    "gretel-train-0006",
+    "gretel-train-0007",
+    "gretel-train-0008",
+    "gretel-train-0009",
+    "gretel-train-0010"
+  ],
+  "models": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "deepseek/deepseek-v4-flash",
+    "qwen/qwen3.8-flash",
+    "GigaChat/GigaChat-3-Pro"
+  ],
+  "model_files": {
+    "anthropic/claude-haiku-5.5": "anthropic_claude-haiku-5.5.csv",
+    "google/gemini-3.5-flash-lite": "google_gemini-3.5-flash-lite.csv",
+    "deepseek/deepseek-v4-flash": "deepseek_deepseek-v4-flash.csv",
+    "qwen/qwen3.8-flash": "qwen_qwen3.8-flash.csv",
+    "GigaChat/GigaChat-3-Pro": "GigaChat_GigaChat-3-Pro.csv"
+  },
+  "generation_params": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "started_at": "2026-11-30T16:06:20+00:00",
+  "resumed_at": [],
+  "completed_at": "2026-11-30T16:06:34+00:00",
+  "concurrency": 20,
+  "providers": {
+    "anthropic/claude-haiku-5.5": {},
+    "google/gemini-3.5-flash-lite": {},
+    "deepseek/deepseek-v4-flash": {},
+    "qwen/qwen3.8-flash": {},
+    "GigaChat/GigaChat-3-Pro": {}
+  }
+}

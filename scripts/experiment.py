@@ -41,6 +41,14 @@ REQUIRED_FIELDS = ("id", "input_text", "output_text")
 DEFAULT_BASE_URL = "https://polza.ai/api/v1"
 MAX_ATTEMPTS = 3            # суммарно, по спецификации
 MAX_RETRY_AFTER_S = 120.0   # верхняя граница ожидания по Retry-After
+DIAGNOSTIC_MODELS = (
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "deepseek/deepseek-v4-flash",
+    "qwen/qwen3.8-flash",
+    "GigaChat/GigaChat-3-Pro",
+)
+JUDGE_MODEL = "openai/gpt-6.2-sol"
 LOCK_NAME = ".experiment.lock"
 IGNORED_NAMES = {LOCK_NAME, ".gitkeep"}   # служебные файлы не делают каталог «занятым»
 RUN_JSON = "run.json"
@@ -592,6 +600,8 @@ def parse_args(argv):
     p.add_argument("--prompt", default="prompt.txt")
     p.add_argument("--output-dir", default="results/raw")
     p.add_argument("--model", action="append", default=[], help="точный идентификатор Polza.ai; можно несколько раз")
+    p.add_argument("--pipeline", action="store_true", help="пять моделей, затем судья и оценка")
+    p.add_argument("--review", help="CSV с ручными решениями для спорных соответствий")
     p.add_argument("--limit", type=int, help="первые N записей набора")
     p.add_argument("--concurrency", type=int, default=20, help="общая параллельность всех запросов")
     p.add_argument("--allow-paid", action="store_true", help="разрешить реальные запросы (без него только план)")
@@ -600,12 +610,20 @@ def parse_args(argv):
     p.add_argument("--timeout", type=float, default=120.0, help="тайм-аут сокета на запрос, секунды")
     p.add_argument("--retry-delay", type=float, default=2.0, help="базовая задержка между попытками, секунды")
     args = p.parse_args(argv)
+    if args.pipeline and not args.model:
+        args.model = list(DIAGNOSTIC_MODELS)
     if not args.model:
         p.error("укажите хотя бы один --model")
+    if args.review and not args.pipeline:
+        p.error("--review используется только с --pipeline")
+    if args.pipeline and args.output_dir == "results/raw":
+        p.error("для --pipeline укажите отдельный --output-dir, например results/raw/polza-pilot")
     return args
 
 
 def validate_args(args) -> None:
+    if args.pipeline and set(args.model) != set(DIAGNOSTIC_MODELS):
+        raise UserError("--pipeline требует ровно пять согласованных диагностических моделей")
     if len(set(args.model)) != len(args.model):
         raise UserError("--model повторяется")
     if any(not m or m != m.strip() or any(c.isspace() for c in m) for m in args.model):
@@ -754,7 +772,27 @@ def main(argv=None) -> int:
         except (AttributeError, ValueError):
             pass
     try:
-        return run(parse_args(argv))
+        args = parse_args(argv)
+        status = run(args)
+        if status or not args.pipeline or not args.allow_paid:
+            return status
+
+        import evaluate
+
+        out_dir = Path(args.output_dir)
+        metrics = out_dir.parent.parent / out_dir.name / "metrics.csv"
+        files = assign_filenames(args.model)
+        evaluation_args = ["--dataset", args.dataset, "--metrics", str(metrics),
+                           "--judge-model", JUDGE_MODEL, "--allow-paid",
+                           "--concurrency", str(args.concurrency)]
+        if args.limit is not None:
+            evaluation_args.extend(("--limit", str(args.limit)))
+        if args.review:
+            evaluation_args.extend(("--review", args.review))
+        for model in args.model:
+            evaluation_args.extend(("--raw", str(out_dir / files[model])))
+        print(f"Предсказания собраны. Запускаю судью и оценку: {metrics}", flush=True)
+        return evaluate.main(evaluation_args)
     except UserError as e:
         print(f"Ошибка: {e}", file=sys.stderr)
         return 2

@@ -265,8 +265,11 @@ def compare_cases(references, diagnostics, common, decisions, use_judge):
                 exact_rank, candidates = compare_hypotheses(reference, row["hypotheses"])
                 key = case_id, model
                 ranks[key] = match_rank(reference, exact_rank, candidates, decisions)
-                if use_judge and any(candidate is not None for candidate in candidates):
-                    jobs[key] = {"reference": reference, "hypotheses": candidates}
+                if use_judge:
+                    relevant = [candidate if exact_rank is None or rank < exact_rank else None
+                                for rank, candidate in enumerate(candidates, 1)]
+                    if any(candidate is not None for candidate in relevant):
+                        jobs[key] = {"reference": reference, "hypotheses": relevant}
     return ranks, jobs
 
 

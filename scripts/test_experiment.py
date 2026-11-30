@@ -28,6 +28,7 @@ CASES = ["ok", "abstain", "markdown", "extra", "empty", "once429", "once429known
 class Stub(BaseHTTPRequestHandler):
     calls: dict = {}
     bodies: list = []
+    judge_verdict = "different"
     lock = threading.Lock()
 
     def log_message(self, *a):
@@ -40,6 +41,14 @@ class Stub(BaseHTTPRequestHandler):
             Stub.calls[user] = Stub.calls.get(user, 0) + 1
             n = Stub.calls[user]
             Stub.bodies.append(body)
+        if body["model"] == "openai/gpt-6.2-sol":
+            return self.reply(200, {"choices": [{"message": {"content":
+                json.dumps({"verdicts": [Stub.judge_verdict, None, None]})}}],
+                "usage": {"cost_rub": 0.1}})
+        if user == "pipeline":
+            return self.reply(200, {"choices": [{"message": {"content":
+                '{"abstained":false,"diagnoses":["Alias","Target"]}'}}],
+                "usage": {"cost_rub": 0.1}})
         if user == "always503":
             return self.reply(503, {"error": {"message": "down"}})
         if user == "bad400":
@@ -99,7 +108,7 @@ class ExperimentTest(unittest.TestCase):
                 for i, c in enumerate(CASES, 1)]
         self.dataset.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
         self.out = self.tmp / "raw"
-        Stub.calls, Stub.bodies = {}, []
+        Stub.calls, Stub.bodies, Stub.judge_verdict = {}, [], "different"
 
     def run_exp(self, *extra, paid=True, prompt=PROMPT, dataset=None):
         cmd = [sys.executable, str(SCRIPT), "--dataset", str(dataset or self.dataset), "--prompt", str(prompt),
@@ -257,7 +266,71 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual(Stub.calls, {})
 
 
+    def test_pipeline_runs_five_models_then_judge_and_evaluation(self):
+        self.dataset.write_text(json.dumps({"id": "test-pipeline", "input_text": "pipeline",
+                                            "output_text": "Target"}) + "\n", encoding="utf-8")
+        output_dir = self.tmp / "raw" / "pilot"
+        command = [sys.executable, str(SCRIPT), "--pipeline", "--dataset", str(self.dataset),
+                   "--prompt", str(PROMPT), "--output-dir", str(output_dir), "--limit", "1",
+                   "--retry-delay", "0"]
+        plan = subprocess.run(command, env=self.env, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(plan.returncode, 0, plan.stderr)
+        self.assertFalse(output_dir.exists())
+        self.assertEqual(Stub.calls, {})
+
+        result = subprocess.run([*command, "--allow-paid"], env=self.env,
+                                capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len([body for body in Stub.bodies if body["model"] != "openai/gpt-6.2-sol"]), 5)
+        self.assertEqual(len([body for body in Stub.bodies if body["model"] == "openai/gpt-6.2-sol"]), 5)
+        metrics = self.tmp / "pilot" / "metrics.csv"
+        with metrics.open(encoding="utf-8", newline="") as source:
+            rows = list(csv.DictReader(source))
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(all(row["n_common"] == "1" and row["top3_accuracy"] == "1.0"
+                            for row in rows))
+
+    def test_pipeline_resumes_after_manual_review_without_new_requests(self):
+        Stub.judge_verdict = "equivalent"
+        self.dataset.write_text(json.dumps({"id": "test-pipeline", "input_text": "pipeline",
+                                            "output_text": "Target"}) + "\n", encoding="utf-8")
+        output_dir = self.tmp / "raw" / "pilot"
+        command = [sys.executable, str(SCRIPT), "--pipeline", "--dataset", str(self.dataset),
+                   "--prompt", str(PROMPT), "--output-dir", str(output_dir), "--limit", "1",
+                   "--retry-delay", "0", "--allow-paid"]
+        first = subprocess.run(command, env=self.env, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(first.returncode, 1, first.stderr)
+        pending = self.tmp / "pilot" / "review_pending.csv"
+        self.assertTrue(pending.exists())
+        self.assertFalse((self.tmp / "pilot" / "metrics.csv").exists())
+        calls_before_review = len(Stub.bodies)
+
+        review = self.tmp / "review.csv"
+        with review.open("w", encoding="utf-8", newline="") as destination:
+            writer = csv.writer(destination)
+            writer.writerow(("reference", "hypothesis", "decision"))
+            writer.writerow(("Target", "Alias", "no_match"))
+        second = subprocess.run([*command, "--review", str(review)], env=self.env,
+                                capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertEqual(len(Stub.bodies), calls_before_review)
+        self.assertTrue((self.tmp / "pilot" / "metrics.csv").exists())
+
+
 class EvaluationTest(unittest.TestCase):
+    def test_judge_skips_hypotheses_after_exact_match(self):
+        references = {"first": "Target", "second": "Target", "third": "Target"}
+        diagnostics = {"test/model": {
+            "first": {"status": "ok", "hypotheses": ("Target", "Alias", "Other")},
+            "second": {"status": "ok", "hypotheses": ("Alias", "Target", "Other")},
+            "third": {"status": "ok", "hypotheses": ("Alias", "Other", "Target")},
+        }}
+        ranks, jobs = evaluate.compare_cases(references, diagnostics, list(references), {}, True)
+        self.assertEqual(list(ranks.values()), [1, 2, 3])
+        self.assertNotIn(("first", "test/model"), jobs)
+        self.assertEqual(jobs["second", "test/model"]["hypotheses"], ["Alias", None, None])
+        self.assertEqual(jobs["third", "test/model"]["hypotheses"], ["Alias", "Other", None])
+
     def test_ruble_metrics_and_statuses(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

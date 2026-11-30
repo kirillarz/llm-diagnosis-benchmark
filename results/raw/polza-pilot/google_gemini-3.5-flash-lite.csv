@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-0003,google/gemini-3.5-flash-lite,Migraine,Insomnia,Anxiety,"{""abstained"": false, ""diagnoses"": [""Migraine"", ""Insomnia"", ""Anxiety""]}",18011,0.01494717,ok
+gretel-0006,google/gemini-3.5-flash-lite,Cervical spondylotic myelopathy,Amyotrophic lateral sclerosis,Multiple sclerosis,"{""abstained"": false, ""diagnoses"": [""Cervical spondylotic myelopathy"", ""Amyotrophic lateral sclerosis"", ""Multiple sclerosis""]}",1567,0.01719021,ok
+gretel-0001,google/gemini-3.5-flash-lite,Gastroesophageal reflux disease,Gastritis,Peptic ulcer disease,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Gastritis"", ""Peptic ulcer disease""]}",33704,0.01669974,ok
+gretel-0002,google/gemini-3.5-flash-lite,Gastroesophageal reflux disease,Esophageal web,Zenker's diverticulum,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Esophageal web"", ""Zenker's diverticulum""]}",33659,0.01781226,ok
+gretel-0004,google/gemini-3.5-flash-lite,Myocardial infarction,Pneumonia,Pulmonary embolism,"{""abstained"": false, ""diagnoses"": [""Myocardial infarction"", ""Pneumonia"", ""Pulmonary embolism""]}",49844,0.01616143,ok
+gretel-0007,google/gemini-3.5-flash-lite,Gastroesophageal reflux disease,Laryngopharyngeal reflux,Gastritis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Laryngopharyngeal reflux"", ""Gastritis""]}",17603,0.01699881,ok
+gretel-0010,google/gemini-3.5-flash-lite,Myocardial infarction,Pneumonia,Acute bronchitis,"{""abstained"": false, ""diagnoses"": [""Myocardial infarction"", ""Pneumonia"", ""Acute bronchitis""]}",3070,0.01607769,ok
+gretel-0005,google/gemini-3.5-flash-lite,Atopic dermatitis,Urticaria,Folliculitis,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Urticaria"", ""Folliculitis""]}",123974,,ok
+gretel-0009,google/gemini-3.5-flash-lite,Rheumatoid arthritis,Polymyositis,Fibromyalgia,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Polymyositis"", ""Fibromyalgia""]}",124931,,ok
+gretel-0008,google/gemini-3.5-flash-lite,Eczema,Psoriatic arthritis,Psoriasis,"{""abstained"": false, ""diagnoses"": [""Eczema"", ""Psoriatic arthritis"", ""Psoriasis""]}",172858,,ok

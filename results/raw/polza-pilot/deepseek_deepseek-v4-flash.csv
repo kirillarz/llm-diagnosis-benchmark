@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-0004,deepseek/deepseek-v4-flash,Pneumonia,Acute bronchitis,Heart failure,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Acute bronchitis"", ""Heart failure""]}",1317,0.00426434,ok
+gretel-0001,deepseek/deepseek-v4-flash,Gastroesophageal reflux disease,Peptic ulcer disease,Gastritis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Peptic ulcer disease"", ""Gastritis""]}",18116,0.00424559,ok
+gretel-0003,deepseek/deepseek-v4-flash,Migraine,Anxiety disorder,Essential tremor,"{""abstained"": false, ""diagnoses"": [""Migraine"", ""Anxiety disorder"", ""Essential tremor""]}",33484,0.00408973,ok
+gretel-0007,deepseek/deepseek-v4-flash,Gastroesophageal reflux disease,Esophagitis,Gastroparesis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Esophagitis"", ""Gastroparesis""]}",17834,0.0043086,ok
+gretel-0008,deepseek/deepseek-v4-flash,Atopic dermatitis,Psoriatic arthritis,Xerosis cutis,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Psoriatic arthritis"", ""Xerosis cutis""]}",50010,0.00344873,ok
+gretel-0009,deepseek/deepseek-v4-flash,Rheumatoid arthritis,Polymyalgia rheumatica,Parkinson's disease,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Polymyalgia rheumatica"", ""Parkinson's disease""]}",1414,0.00427723,ok
+gretel-0010,deepseek/deepseek-v4-flash,Pneumonia,Acute bronchitis,Chronic obstructive pulmonary disease exacerbation,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Acute bronchitis"", ""Chronic obstructive pulmonary disease exacerbation""]}",2316,0.00349092,ok
+gretel-0002,deepseek/deepseek-v4-flash,Gastroesophageal reflux disease,Esophageal dysphagia,Hiatal hernia,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Esophageal dysphagia"", ""Hiatal hernia""]}",124070,,ok
+gretel-0005,deepseek/deepseek-v4-flash,Atopic dermatitis,Scabies,Urticaria,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Scabies"", ""Urticaria""]}",124919,,ok
+gretel-0006,deepseek/deepseek-v4-flash,,,,,366563,,api_error

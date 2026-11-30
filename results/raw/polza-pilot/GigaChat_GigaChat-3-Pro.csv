@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-0003,GigaChat/GigaChat-3-Pro,Migraine,Sleep Disorder,Anxiety Disorder,"{""abstained"": false, ""diagnoses"": [""Migraine"", ""Sleep Disorder"", ""Anxiety Disorder""]}",18329,0.16252544,ok
+gretel-0004,GigaChat/GigaChat-3-Pro,Pneumonia,Bronchitis,Pulmonary Embolism,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Bronchitis"", ""Pulmonary Embolism""]}",33400,0.16433908,ok
+gretel-0001,GigaChat/GigaChat-3-Pro,Gastroesophageal reflux disease,Peptic ulcer disease,Gastritis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Peptic ulcer disease"", ""Gastritis""]}",66052,0.16472411,ok
+gretel-0009,GigaChat/GigaChat-3-Pro,Polymyalgia Rheumatica,Rheumatoid Arthritis,Fibromyalgia,"{""abstained"": false, ""diagnoses"": [""Polymyalgia Rheumatica"", ""Rheumatoid Arthritis"", ""Fibromyalgia""]}",1316,0.16487294,ok
+gretel-0002,GigaChat/GigaChat-3-Pro,Achalasia,Esophageal stricture,Gastroesophageal reflux disease,"{""abstained"": false, ""diagnoses"": [""Achalasia"", ""Esophageal stricture"", ""Gastroesophageal reflux disease""]}",124086,,ok
+gretel-0010,GigaChat/GigaChat-3-Pro,Pneumonia,Bronchitis,Pulmonary Embolism,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Bronchitis"", ""Pulmonary Embolism""]}",3362,0.16465457,ok
+gretel-0005,GigaChat/GigaChat-3-Pro,Eczema,Acne,Post-inflammatory hyperpigmentation,"{""abstained"": false, ""diagnoses"": [""Eczema"", ""Acne"", ""Post-inflammatory hyperpigmentation""]}",124204,,ok
+gretel-0006,GigaChat/GigaChat-3-Pro,Spinal epidural abscess,Meningitis,Pulmonary embolism,"{""abstained"": false, ""diagnoses"": [""Spinal epidural abscess"", ""Meningitis"", ""Pulmonary embolism""]}",123580,,ok
+gretel-0007,GigaChat/GigaChat-3-Pro,Gastroesophageal reflux disease,Esophagitis,Gastritis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Esophagitis"", ""Gastritis""]}",141460,,ok
+gretel-0008,GigaChat/GigaChat-3-Pro,Atopic dermatitis,Psoriasis,Sjögren syndrome,"{""abstained"": false, ""diagnoses"": [""Atopic dermatitis"", ""Psoriasis"", ""Sjögren syndrome""]}",123207,,ok

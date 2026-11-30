@@ -1,0 +1,11 @@
+id,model,top1,top2,top3,raw_response,latency_ms,cost_rub,status
+gretel-0003,anthropic/claude-haiku-5.5,Hyperthyroidism,Anxiety disorder,Migraine,"{""abstained"": false, ""diagnoses"": [""Hyperthyroidism"", ""Anxiety disorder"", ""Migraine""]}",2372,0.02141299,ok
+gretel-0004,anthropic/claude-haiku-5.5,Pneumonia,Acute coronary syndrome,Pulmonary embolism,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Acute coronary syndrome"", ""Pulmonary embolism""]}",2499,0.02286046,ok
+gretel-0002,anthropic/claude-haiku-5.5,Gastroesophageal reflux disease,Eosinophilic esophagitis,Esophageal stricture,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Eosinophilic esophagitis"", ""Esophageal stricture""]}",2844,0.02733446,ok
+gretel-0005,anthropic/claude-haiku-5.5,Pityriasis versicolor,Scabies,Tinea corporis,"{""abstained"": false, ""diagnoses"": [""Pityriasis versicolor"", ""Scabies"", ""Tinea corporis""]}",2745,0.02528886,ok
+gretel-0001,anthropic/claude-haiku-5.5,Gastroesophageal reflux disease,Peptic ulcer disease,Functional dyspepsia,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Peptic ulcer disease"", ""Functional dyspepsia""]}",17589,0.00785941,ok
+gretel-0010,anthropic/claude-haiku-5.5,Pneumonia,Acute bronchitis,Acute myocardial infarction,"{""abstained"": false, ""diagnoses"": [""Pneumonia"", ""Acute bronchitis"", ""Acute myocardial infarction""]}",3077,0.02507354,ok
+gretel-0006,anthropic/claude-haiku-5.5,Spinal epidural abscess,Cervical myelopathy,Pneumonia,"{""abstained"": false, ""diagnoses"": [""Spinal epidural abscess"", ""Cervical myelopathy"", ""Pneumonia""]}",126369,,ok
+gretel-0007,anthropic/claude-haiku-5.5,Gastroesophageal reflux disease,Laryngopharyngeal reflux,Esophagitis,"{""abstained"": false, ""diagnoses"": [""Gastroesophageal reflux disease"", ""Laryngopharyngeal reflux"", ""Esophagitis""]}",124011,,ok
+gretel-0009,anthropic/claude-haiku-5.5,Rheumatoid arthritis,Polymyositis,Systemic lupus erythematosus,"{""abstained"": false, ""diagnoses"": [""Rheumatoid arthritis"", ""Polymyositis"", ""Systemic lupus erythematosus""]}",173260,,ok
+gretel-0008,anthropic/claude-haiku-5.5,Psoriatic arthritis,Psoriasis,Atopic dermatitis,"{""abstained"": false, ""diagnoses"": [""Psoriatic arthritis"", ""Psoriasis"", ""Atopic dermatitis""]}",298316,,ok

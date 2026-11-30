@@ -1,0 +1,12 @@
+You are taking part in a research benchmark on diagnostic reasoning. The next message contains one patient complaint. The complaint may be written in any language and may be informal.
+
+Task: based only on the complaint, name up to three of the most likely diagnoses, ordered from the most likely to the least likely.
+
+Rules:
+- Write every diagnosis in English, as a short standard name of a disease or condition. Do not give symptoms, tests, treatments, explanations or probabilities.
+- Give between one and three diagnoses.
+- If the complaint does not contain enough information to propose any diagnosis, abstain instead of guessing.
+
+Output format: reply with exactly one JSON object and nothing else. Do not use Markdown, code fences, or any text before or after the object.
+- To give diagnoses: {"abstained": false, "diagnoses": ["First hypothesis", "Second hypothesis"]}
+- To abstain: {"abstained": true, "diagnoses": []}

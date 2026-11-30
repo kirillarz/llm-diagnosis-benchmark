@@ -12,7 +12,7 @@
 
 Жалобы используются на английском языке без перевода. Перед экспериментом проверяются дубликаты, пустые записи и прямое упоминание эталонного диагноза в жалобах. Правила исключения фиксируются до основного запуска. Фактический размер итоговой выборки указывается в результатах.
 
-Канонический входной файл — `data/dataset.jsonl` в формате JSON Lines (одна JSON-запись на строку):
+Оба входных файла используют формат JSON Lines (одна JSON-запись на строку):
 
 | Поле | Описание |
 | --- | --- |
@@ -27,6 +27,8 @@
 ```
 
 Все три поля обязательны. `id` уникален и сохраняется неизменным между запусками и после возможных исключений. Скрипт эксперимента читает только `input_text` и не передаёт `output_text` модели.
+
+`data/train-dataset.jsonl` содержит 853 записи и выбран по умолчанию для эксперимента и отдельного оценивания. Его идентификаторы `gretel-train-0001` и далее закреплены за исходными строками; одинаковые жалобы остаются отдельными записями. Для старого набора явно передай `--dataset data/dataset.jsonl` обоим скриптам.
 
 ## Эксперимент
 
@@ -56,7 +58,8 @@
 ```text
 llm-diagnosis-benchmark/
 ├── data/
-│   └── dataset.jsonl
+│   ├── dataset.jsonl
+│   └── train-dataset.jsonl
 ├── scripts/
 │   ├── experiment.py
 │   ├── evaluate.py
@@ -87,14 +90,14 @@ llm-diagnosis-benchmark/
 Из корня репозитория проверь план пилота без сетевых запросов:
 
 ```bash
-python scripts/experiment.py --pipeline --output-dir results/raw/polza-pilot --limit 10
+python scripts/experiment.py --pipeline --output-dir results/raw/train-pilot --limit 10
 ```
 
-После согласования бюджета добавь `--allow-paid` к той же команде. Она параллельно получит ответы пяти закреплённых моделей (общий предел — `--concurrency 20`), сохранит их в CSV, затем запустит судью `openai/gpt-6.2-sol` и оценивание. Флаг разрешает платные запросы обоих этапов. Выходы судьи и оценки попадут в `results/polza-pilot/`.
+После согласования бюджета добавь `--allow-paid` к той же команде. Она параллельно получит ответы пяти закреплённых моделей (общий предел — `--concurrency 20`), сохранит их в CSV, затем запустит судью `openai/gpt-6.2-sol` и оценивание. Флаг разрешает платные запросы обоих этапов. Выходы судьи и оценки попадут в `results/train-pilot/`.
 
-Если появится `results/polza-pilot/review_pending.csv`, заполни отдельный CSV с колонками `reference,hypothesis,decision` (`decision` — `match` или `no_match`) и повтори ту же команду с `--review ПУТЬ_К_ФАЙЛУ`. Уже сохранённые ответы моделей и судьи повторно не запрашиваются. Метрики записываются только после разбора спорных соответствий. Для полного запуска после пилота используй новый каталог, например `results/raw/polza-full`, и убери `--limit 10`. Не запускай платный полный эксперимент без отдельного разрешения на расходы.
+Если появится `results/train-pilot/review_pending.csv`, заполни отдельный CSV с колонками `reference,hypothesis,decision` (`decision` — `match` или `no_match`) и повтори ту же команду с `--review ПУТЬ_К_ФАЙЛУ`. Уже сохранённые ответы моделей и судьи повторно не запрашиваются. Метрики записываются только после разбора спорных соответствий. Для полного запуска после пилота используй новый каталог, например `results/raw/train-full`, и убери `--limit 10`. Не запускай платный полный эксперимент без отдельного разрешения на расходы.
 
-Требуется Python 3.10+ и API-ключ [Polza.ai](https://polza.ai/). Команды выполняются из корня репозитория после проверки `data/dataset.jsonl`.
+Требуется Python 3.10+ и API-ключ [Polza.ai](https://polza.ai/). Команды выполняются из корня репозитория после проверки `data/train-dataset.jsonl`.
 
 1. Установить зависимости:
 
@@ -111,13 +114,13 @@ python scripts/experiment.py --pipeline --output-dir results/raw/polza-pilot --l
 3. Проверить план пилота на первых 10 одинаковых случаях для пяти моделей. Команда не обращается к сети:
 
    ```bash
-   python scripts/experiment.py --output-dir results/raw/polza-pilot --limit 10 --model anthropic/claude-haiku-5.5 --model google/gemini-3.5-flash-lite --model deepseek/deepseek-v4-flash --model qwen/qwen3.8-flash --model GigaChat/GigaChat-3-Pro
+   python scripts/experiment.py --output-dir results/raw/train-pilot --limit 10 --model anthropic/claude-haiku-5.5 --model google/gemini-3.5-flash-lite --model deepseek/deepseek-v4-flash --model qwen/qwen3.8-flash --model GigaChat/GigaChat-3-Pro
    ```
 
 После согласования бюджета добавь `--allow-paid` к этой команде. По завершении оцени пять CSV:
 
    ```bash
-   python scripts/evaluate.py --raw results/raw/polza-pilot/anthropic_claude-haiku-5.5.csv --raw results/raw/polza-pilot/google_gemini-3.5-flash-lite.csv --raw results/raw/polza-pilot/deepseek_deepseek-v4-flash.csv --raw results/raw/polza-pilot/qwen_qwen3.8-flash.csv --raw results/raw/polza-pilot/GigaChat_GigaChat-3-Pro.csv --limit 10 --judge-model openai/gpt-6.2-sol --metrics results/polza-pilot/metrics.csv
+   python scripts/evaluate.py --raw results/raw/train-pilot/anthropic_claude-haiku-5.5.csv --raw results/raw/train-pilot/google_gemini-3.5-flash-lite.csv --raw results/raw/train-pilot/deepseek_deepseek-v4-flash.csv --raw results/raw/train-pilot/qwen_qwen3.8-flash.csv --raw results/raw/train-pilot/GigaChat_GigaChat-3-Pro.csv --limit 10 --judge-model openai/gpt-6.2-sol --metrics results/train-pilot/metrics.csv
    ```
 
 Без `--allow-paid` оценивание использует только локальный журнал судьи и показывает недостающие ручные решения. Платный запуск судьи также требует согласования бюджета и `--allow-paid`. После заполнения таблицы решений передай `--review FILE`. `scripts/visualize.py` пока не реализован; графики строятся после его реализации по фактическим метрикам.

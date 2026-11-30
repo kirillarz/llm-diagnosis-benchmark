@@ -49,10 +49,10 @@ id,model,top1,top2,top3,raw_response,latency_ms,cost_usd,status
 - Передавай результаты одному писателю и сразу сохраняй каждую строку. После прерывания читай и проверяй уже сохранённые строки. Все четыре статуса считаются завершёнными для возобновления этого запуска. Запрашивай только отсутствующие пары и предотвращай одновременную запись двух процессов в один каталог. Запуск с изменёнными входом, промптом, моделями или параметрами использует новый каталог. При обнаружении повреждённого CSV остановись с диагностикой до отправки запросов.
 - Сохраняй `run.json` рядом с CSV. Зафиксируй дату и время начала, SHA-256 входного файла и промпта, текст промпта, выбранные `id`, точные модели, параметры генерации и соответствие моделей файлам. Сохраняй фактического провайдера по `(id, model)`, когда API возвращает это значение. Используй разные имена файлов даже для идентификаторов моделей, которые совпадают после замены символов Windows. Покажи соответствие моделей путям при запуске.
 
-В командной строке `--dataset` и `--prompt` по умолчанию указывают на `data/dataset.jsonl` и `prompt.txt`. Укажи хотя бы один `--model`. `--output-dir` по умолчанию указывает на `results/raw`. Без `--allow-paid` скрипт проверяет вход и показывает план запросов без обращения к сети. В примере каталог пилота задан явно.
+В командной строке `--dataset` и `--prompt` по умолчанию указывают на `data/train-dataset.jsonl` и `prompt.txt`. Укажи хотя бы один `--model`. `--output-dir` по умолчанию указывает на `results/raw`. Без `--allow-paid` скрипт проверяет вход и показывает план запросов без обращения к сети. В примере каталог пилота задан явно.
 
 ```text
-python scripts/experiment.py --dataset data/dataset.jsonl --prompt prompt.txt --output-dir PILOT_RAW_DIR --model MODEL_A --model MODEL_B --limit 10
+python scripts/experiment.py --dataset data/train-dataset.jsonl --prompt prompt.txt --output-dir PILOT_RAW_DIR --model MODEL_A --model MODEL_B --limit 10
 ```
 
 ## Разработчик 2. Сопоставление гипотез и оценивание
@@ -92,10 +92,10 @@ model,scoring_mode,n_expected,n_ok,n_abstained,n_parse_error,n_api_error,n_missi
 - `latency_median_ms` и `cost_total_usd` считаются по доступным значениям диагностической модели на всём выбранном наборе, включая ошибки с сохранёнными измерениями. `n_latency` и `n_cost` — числа этих наблюдений. При нуле наблюдений оставь соответствующее значение пустым. Расходы судьи видны в `judge.csv`.
 - Доли лежат в диапазоне от 0 до 1. Формат чисел использует десятичную точку. Записывай готовый файл целиком. Файл с завершёнными результатами сохраняй, следующий расчёт направляй в другой путь.
 
-В командной строке укажи `--raw` для каждого CSV. `--dataset` и `--metrics` по умолчанию указывают на `data/dataset.jsonl` и `results/metrics.csv`. Передай тот же `--limit`, что и в эксперименте. Для платных вызовов добавь `--allow-paid` после согласования бюджета.
+В командной строке укажи `--raw` для каждого CSV. `--dataset` и `--metrics` по умолчанию указывают на `data/train-dataset.jsonl` и `results/metrics.csv`. Передай тот же `--limit`, что и в эксперименте. Для платных вызовов добавь `--allow-paid` после согласования бюджета.
 
 ```text
-python scripts/evaluate.py --dataset data/dataset.jsonl --raw PATH_A.csv --raw PATH_B.csv --limit 10 --judge-model JUDGE_MODEL --metrics PILOT_METRICS_PATH
+python scripts/evaluate.py --dataset data/train-dataset.jsonl --raw PATH_A.csv --raw PATH_B.csv --limit 10 --judge-model JUDGE_MODEL --metrics PILOT_METRICS_PATH
 ```
 
 ## Локальная приёмка

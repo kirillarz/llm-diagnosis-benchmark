@@ -676,7 +676,7 @@ def output_lock(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("data/dataset.jsonl"))
+    parser.add_argument("--dataset", type=Path, default=Path("data/train-dataset.jsonl"))
     parser.add_argument("--raw", action="append", type=Path, required=True, help="repeat for each model CSV")
     parser.add_argument("--limit", type=positive_int, help="use the first N cases, as in the diagnostic run")
     parser.add_argument("--metrics", type=Path, default=Path("results/metrics.csv"))

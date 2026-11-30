@@ -4,7 +4,7 @@
 Только стандартная библиотека, Python 3.10+.
 
 Пример (пилот):
-    python scripts/experiment.py --dataset data/dataset.jsonl --prompt prompt.txt \
+    python scripts/experiment.py --dataset data/train-dataset.jsonl --prompt prompt.txt \
         --output-dir PILOT_RAW_DIR --model MODEL_A --model MODEL_B --limit 10
 
 Без --allow-paid скрипт только проверяет вход и печатает план, сеть не используется.
@@ -596,7 +596,7 @@ def now_iso() -> str:
 
 def parse_args(argv):
     p = argparse.ArgumentParser(description="Получение диагностических гипотез через Polza.ai.")
-    p.add_argument("--dataset", default="data/dataset.jsonl")
+    p.add_argument("--dataset", default="data/train-dataset.jsonl")
     p.add_argument("--prompt", default="prompt.txt")
     p.add_argument("--output-dir", default="results/raw")
     p.add_argument("--model", action="append", default=[], help="точный идентификатор Polza.ai; можно несколько раз")
